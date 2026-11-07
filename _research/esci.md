@@ -3,49 +3,79 @@ layout: research-item
 title: "Sentence-Level Attribution for Black-Box Large Language Model Outputs via Energy-Based Surrogates"
 category: preprint
 category_label: "Preprint"
-date: 2026-03-15
-date_display: "March 2026"
-venue_short: "IEEE TNNLS 202X"
-venue_full: "IEEE Transactions on Neural Networks and Learning Systems, Vol. XX, No. XX, Month 202X"
-status: "Under Review"
+date: 2026-11-07
+date_display: "Feb 2025 – Nov 2026"
+venue_short: "IEEE TNNLS"
+venue_full: "Under Review at IEEE Transactions on Neural Networks and Learning Systems (Preprint available on arXiv)"
+status: "Preprint on arXiv"
 authors:
   - name: "Maryam Rezaee"
     highlight: true
-    role: "Lead Author"
+    role: "1st Author"
   - name: "Pooriya Safaei"
     highlight: false
+    role: "2nd Author"
   - name: "Maryam Asgarinezhad"
     highlight: false
-  - name: "S. Fatemeh Seyyedsalehi"
+    role: "3rd Author"
+  - name: "Fatemeh Seyyedsalehi"
     highlight: false
     role: "Corresponding Author"
-host: "Sharif University of Technology"
-summary: "Tackles the critical interpretability challenge of closed-API LLMs. We propose a model-agnostic framework that uses an energy model to score prompt-response consistency, training a lightweight interpreter that explains outputs by quantifying prompt influence without continuous API expenses."
+host: "TGML Lab, Sharif University of Technology"
+summary: "A model-agnostic, post-hoc attribution framework (ESCI) for black-box Large Language Models accessed strictly via APIs. ESCI uses an Energy-Based Model surrogate to map prompt-response consistency, then trains a lightweight interpreter network to deliver sentence-level importance scores in constant time without inference-time API queries."
 tags:
-  - "LLMs"
-  - "Interpretability"
-  - "XAI"
+  - "Black-Box LLMs"
+  - "Post-Hoc Interpretability"
   - "Energy-Based Models"
-  - "Black-Box"
+  - "Sentence Attribution"
+  - "XAI"
 links:
-  - name: "Paper"
-    url: "/assets/files/research/ESCI-2026-UnderReview.pdf"
-    icon: "fa-solid fa-file"
+  - name: "arXiv Preprint"
+    url: "https://arxiv.org/abs/2608.02879"
+    icon: "fa-solid fa-file-lines"
     type: "primary"
-  - name: "Code"
-    url: "/assets/files/research/ESCI-ACL2026-Draft.pdf"
-    icon: "fa-solid fa-code"
-    type: "secondary"
+  - name: "Code Repository"
+    url: "#"
+    icon: "fa-brands fa-github"
+    class: "wip-link"
+    data_tooltip: "System Updating..."
 bibtex: |
-  @article{rezaee2026interpreting,
-    title={Interpreting Black-Box LLMs with Sentence-Level Energy Landscapes},
-    author={Rezaee, Maryam},
-    journal={ACL Rolling Review},
-    year={2026}
+  @misc{rezaee2026sentence,
+    title         = {Sentence-Level Attribution for Black-Box Large Language Model Outputs via Energy-Based Surrogates},
+    author        = {Rezaee, Maryam and Safaei, Pooriya and Asgarinezhad, Maryam and Seyyedsalehi, Fatemeh},
+    year          = {2026},
+    eprint        = {2608.02879},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.AI},
+    url           = {https://arxiv.org/abs/2608.02879}, 
   }
 lab_posts: []
 ---
 
-## Abstract
+## Overview
 
-The widespread adoption of proprietary Large Language Models (LLMs) via closed APIs poses a major interpretability challenge. To address this, we propose a model-agnostic, post-hoc attribution interpreter operating at the sentence level. We first train an Energy-Based Model (EBM) as a surrogate to score the consistency between prompt and response sentences based on observed LLM generations. This energy landscape then guides a lightweight interpreter network. After model-specific training, the interpreter operates as a standalone tool; it estimates the influence of prompt sentences on a user-specified output sentence without requiring further API queries to the LLM. Experiments show that our EBM overcomes surface-level attributions and captures meaningful generation patterns. Additionally, the interpreter displays competitive performance against other explanation methods, despite its comparatively parameter-efficient size and O(1) inference cost.
+The widespread adoption of proprietary Large Language Models (LLMs) via closed APIs presents a fundamental interpretability challenge. While white-box techniques rely on hidden activations or gradients, and gray-box methods require output logit distributions, commercial deployments conceal these internal signals. Existing model-agnostic alternatives frequently rely on token-level perturbations. In generative settings, deleting individual subwords disrupts grammatical structure, induces out-of-distribution behavior, and incurs exponential query costs over high-latency network endpoints.
+
+To address these limitations, we introduce ESCI (Energy-based Surrogate Concept Interpreter), a post-hoc, model-agnostic attribution framework operating under a strictly black-box regime. We elevate the basic unit of attribution from isolated tokens to syntactically complete sentences. By treating sentences as operational concepts, the framework captures the propositional structure necessary for coherent human interpretation while preserving grammatical stability during attribution.
+
+## The ESCI Architecture
+
+ESCI decouples feature attribution into two amortized phases: surrogate energy modeling and standalone feed-forward interpretation.
+
+### Surrogate Energy-Based Modeling
+
+Evaluating generative dependencies requires assessing the holistic compatibility between prompts and responses without normalizing over an intractable vocabulary space. We pre-train a transformer-based Energy-Based Model (EBM) as a surrogate for the target LLM. The surrogate projects static sentence embeddings into a contextualized concept space through learned self-attention modules, followed by a joint cross-attention layer that verifies response-conditioned dependencies.
+
+To prevent energy collapse and eliminate superficial heuristics like conversational filler matching, we optimize a composite InfoNCE objective. A global fidelity loss contrasts the target LLM's outputs against human and external model text. Concurrently, local dependency losses evaluate structured partial counterfactuals, perturbing prompt and response segments independently. This forces the energy landscape to encode genuine semantic antecedents rather than global topic alignment.
+
+### Standalone Amortized Interpreter
+
+Direct combinatorial search over prompt subsets is computationally prohibitive at test time. We therefore train a lightweight feed-forward interpreter network that amortizes attribution into a single forward pass. Given a prompt, an observed response, and a specified target output sentence, the interpreter retains the target concept and predicts a sparse continuous importance mask over prompt sentences.
+
+The interpreter is trained using the frozen EBM as an evaluative critic. The optimization minimizes the surrogate energy of the selected prompt antecedents while penalizing unselected sentences and enforcing an $L_1$ sparsity constraint. To prevent distribution shifts between the frozen surrogate and masked generations, the EBM is periodically fine-tuned on refreshed LLM outputs. Once trained, the interpreter operates independently in $\mathcal{O}(1)$ time, producing sentence-level attributions without requiring runtime API queries or logit access.
+
+## Empirical Evaluation
+
+We evaluated ESCI on three distinct instruction-tuned architectures treated strictly as closed black boxes: Llama-3.1-8B-Instruct, Gemma-2-9B-It, and GPT-4o-Mini. Evaluations spanned open-ended conversational dialogues in the Human ChatGPT Comparison Corpus (HC3) and constrained factual synthesis in WikiBio.
+
+Attribution quality was validated across both plausibility and semantic faithfulness metrics. Across diverse task regimes, the amortized interpreter matched or outperformed computationally intensive perturbation baselines and white-box approximations. By shifting the computational overhead to offline surrogate training, ESCI provides a faithful, scalable attribution mechanism for production-grade language models.

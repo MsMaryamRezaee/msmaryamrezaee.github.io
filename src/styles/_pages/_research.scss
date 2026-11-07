@@ -2070,7 +2070,7 @@
       h2 {
         font-size: 1.18rem;
         font-weight: 500;
-        color: $text-primary;
+        color: $accent;
         margin-top: 28px;
         margin-bottom: 14px;
         padding: 0 0 8px 0; // Clears 1em padding-top from _typography.scss
@@ -2117,7 +2117,7 @@
       h3 {
         font-size: 1.05rem;
         font-weight: 500;
-        color: color.adjust($accent, $lightness: 15%);
+        color: color.adjust($accent, $lightness: 5%);
         margin-top: 22px;
         margin-bottom: 10px;
         padding: 0; // Clears 1em padding-top from _typography.scss

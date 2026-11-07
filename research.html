@@ -150,7 +150,11 @@ description: Academic papers, exploratory investigations, and research projects 
             <div class="quick-links">
               {% if item.links and item.links.size > 0 %}
                 {% for link in item.links %}
-                  <a href="{{ link.url }}" class="link-pill" {% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %} title="{{ link.name }}">
+                  {% assign is_wip = false %}
+                  {% if link.class contains 'wip-link' or link.wip or link.url == '#' or link.url == '' or link.url == nil %}
+                    {% assign is_wip = true %}
+                  {% endif %}
+                  <a href="{{ link.url | default: '#' }}" class="link-pill{% if is_wip %} wip-link tooltip-top{% endif %}" {% if is_wip %}data-tooltip="{{ link.data_tooltip | default: 'System Updating...' }}"{% else %}{% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %} title="{{ link.name }}">
                     {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
                     <span>{{ link.name }}</span>
                   </a>

@@ -49,7 +49,7 @@ layout: default
       <!-- METADATA GRID -->
       <div class="research-meta-grid">
         <div class="meta-column">
-          <span class="meta-label"><i class="fa-solid fa-users" aria-hidden="true"></i> Authors & Contributors</span>
+          <span class="meta-label"><i class="fa-solid fa-users" aria-hidden="true"></i> Author / Contributor</span>
           <div class="meta-value authors-list">
             {% if page.authors %}
               {% for author in page.authors %}
@@ -63,10 +63,10 @@ layout: default
           </div>
         </div>
 
-        {% if page.supervisor %}
+        {% if page.affiliation %}
           <div class="meta-column">
-            <span class="meta-label"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Affiliation / Advisory</span>
-            <span class="meta-value">{{ page.supervisor }}</span>
+            <span class="meta-label"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Affiliation / Advisor</span>
+            <span class="meta-value">{{ page.affiliation }}</span>
           </div>
         {% endif %}
 
@@ -92,10 +92,14 @@ layout: default
       {% if page.links and page.links.size > 0 %}
         <div class="research-actions">
           {% for link in page.links %}
-            <a href="{{ link.url }}" class="action-btn {% if link.type == 'primary' %}btn-primary{% else %}btn-secondary{% endif %}" {% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}>
+            {% assign is_wip = false %}
+            {% if link.class contains 'wip-link' or link.wip or link.url == '#' or link.url == '' or link.url == nil %}
+              {% assign is_wip = true %}
+            {% endif %}
+            <a href="{{ link.url | default: '#' }}" class="action-btn {% if link.type == 'primary' %}btn-primary{% else %}btn-secondary{% endif %}{% if is_wip %} wip-link tooltip-top{% endif %}" {% if is_wip %}data-tooltip="{{ link.data_tooltip | default: 'System Updating...' }}"{% else %}{% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %}>
               {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
               <span>{{ link.name }}</span>
-              {% unless link.url contains '#' %}<i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>{% endunless %}
+              {% unless link.url contains '#' or is_wip %}<i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>{% endunless %}
             </a>
           {% endfor %}
         </div>

@@ -1,51 +1,59 @@
 ---
 layout: research-item
-title: "Concept-Based Interpretability for Retrieval-Augmented Generation"
+title: "Concept-Based Interpretability for Retrieval-Augmented Generation (RAG) Systems on Large Language Models"
 category: active
 category_label: "Active"
 date: 2025-10-15
-date_display: "Fall 2025 – Present"
-venue_short: "TGML"
-venue_full: "Trustworthy and Generative ML Lab (TGML)"
-status: "Active Research"
+date_display: "May 2025 – Present"
+status: "Improving Method"
 authors:
+  - name: "MohammadHossein MahdiKhani"
+    highlight: false
+    role: "Research Mentee"
   - name: "Maryam Rezaee"
     highlight: true
     role: "Research Mentor"
-  - name: "Lab Mentees"
+  - name: "Fatemeh Seyyedsalehi"
     highlight: false
-    role: "Student Researchers"
-host: "Trustworthy and Generative ML Lab (TGML)"
-summary: "Investigating the use of Concept Bottleneck Models (CBMs) to explain internal generation processes as a Research Mentor in the Trustworthy and Generative ML Lab. This work aims to enhance the transparency and traceability of RAG outputs by extracting and tracing concepts using Concept Activation Vectors (CAV) and ACE."
+    role: "Lab Director"
+host: "TGML Lab, Sharif University of Technology"
+affiliation: "Trustworthy and Generative Machine Learning (TGML) Lab, Sharif University of Technology, Iran"
+summary: "Mentoring undergraduate research on concept-based interpretability for Retrieval-Augmented Generation (RAG) systems, designing methodologies with Concept Activation Vectors and Automatic Concept-based Explanations to verify factual inheritance and output transparency."
 tags:
   - "LLMs"
   - "RAG"
   - "XAI"
-  - "CBMs"
-  - "Concept Vectors"
+  - "Concept Activation Vectors"
+  - "Interpretability"
 links:
-  - name: "Lab Seminar Slides"
-    url: "/assets/files/talks/tgml-lab/ConceptBasedInterpretabilityMethods.pdf"
+  - name: "Report"
+    url: "#"
     icon: "fa-solid fa-file-pdf"
     type: "primary"
+    class: "wip-link"
+    data_tooltip: "System Updating..."
+  - name: "Code Repository"
+    url: "#"
+    icon: "fa-brands fa-github"
+    class: "wip-link"
+    data_tooltip: "System Updating..."
 lab_posts: []
 ---
 
 ## Overview
 
-Retrieval-Augmented Generation (RAG) has rapidly become the standard architecture for mitigating hallucinations and grounding language models in external knowledge repositories. However, grounding alone does not equate to transparency: when a RAG pipeline synthesizes information from diverse retrieved documents, it remains ambiguous which concepts were inherited, ignored, or subtly distorted during generation.
+Retrieval-Augmented Generation (RAG) has emerged as an established architectural pattern to ground large language models in verified external knowledge. By conditioning generation on retrieved passages, these systems reduce factual hallucination in knowledge-intensive domains. However, external grounding does not guarantee internal transparency. When an autoregressive model synthesizes information from diverse retrieved passages, the intermediate steps between document retrieval, context integration, and final token production remain hidden.
 
-As a Research Mentor at the **Trustworthy and Generative ML Lab (TGML)**, I am guiding exploratory research into **Concept-Based Interpretability** tailored specifically for hybrid retrieval-generation architectures.
+This research project investigates concept-based interpretability tailored for retrieval-augmented architectures. In my capacity as a Research Mentor at the Trustworthy and Generative Machine Learning (TGML) Lab, I guide undergraduate researchers in formulating methods that identify, track, and verify conceptual representations across the retrieval-generation interface.
 
-## Research Objectives
+## Methodological Framework
 
-1. **Concept Decomposition in Embedding Latents:** Rather than evaluating raw token correlations, we identify human-interpretable concept directions within intermediate dense representations using Testing with Concept Activation Vectors (T-CAV) and Automated Concept Extraction (ACE).
-2. **Concept Bottleneck Routing:** Integrating bottleneck layers into the dense retrieval-reranking loop to ensure that intermediate decision boundaries are strictly defined along verifiably validated concepts.
-3. **Contrastive Failure Analysis:** Diagnosing silent retrieval failures—situations where the model retrieves contradictory passages—by tracking how the activation strength of conflicting concepts evolves across transformer layers.
+Standard attribution techniques in language generation typically operate at the level of individual token saliency. In multi-document retrieval settings, token-level scores become noisy and fail to indicate whether a generated assertion inherits a verified conceptual premise from the source or introduces an ungrounded extrapolation. 
 
-## Ongoing Work & Seminars
+Our investigation adapts Concept Activation Vectors (CAV) and Automatic Concept-based Explanations (ACE) to trace conceptual consistency within RAG pipelines. Rather than treating internal activations as uninterpretable high-dimensional points, we extract directional vectors corresponding to specific semantic attributes, domain constraints, and factual assertions.
 
-We have conducted several internal technical seminars and experimental pilot benchmarks:
-- **Concept-Based Interpretability Methods:** Comprehensive review of CAV, post-hoc bottlenecks, and unsupervised concept extraction.
-- **Interpreting Language Models with Contrastive Explanations:** Modeling why an LLM chose token distribution \( A \) over distribution \( B \) through conceptual deltas.
-- **ReAGent Architecture Evaluation:** Investigating agentic retrieval setups under high semantic ambiguity.
+By projecting intermediate dense representations onto these concept directions, the framework audits whether retrieved passages activate the intended concepts prior to decoding. Furthermore, this approach enables tracing how concepts evolve across transformer layers during generation, identifying silent retrieval failures where conflicting or irrelevant passages degrade the final output.
+
+## Mentorship and Current Scope
+
+The project involves mentoring a B.Sc. student through experimental design, representation extraction, and evaluation. Current milestones include constructing controlled benchmark sets with varying degrees of document conflict and semantic overlap, formalizing directional concept extraction across transformer residual streams, and evaluating the sensitivity of generation under targeted concept ablation.
