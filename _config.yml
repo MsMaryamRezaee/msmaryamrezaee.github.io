@@ -30,4 +30,11 @@ collections:
     output: true
     permalink: /research/:name/
 
+defaults:
+  - scope:
+      path: ""
+      type: "research"
+    values:
+      description: ""
+
 exclude: ['package.json', 'package-lock.json', 'src' , 'node_modules', 'gulpfile.js']

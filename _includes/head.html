@@ -9,14 +9,18 @@
     {% assign page_title = site.user_name | append: " | " | append: page.title %}
   {% endif %}
 
-  {% if page.description %}
+  {% if page.description and page.description != "" %}
     {% assign page_description = page.description | strip_html | strip_newlines | truncate: 160 %}
+  {% elsif page.description == "" or page.layout == "research-item" or page.collection == "research" %}
+    {% assign page_description = "" %}
   {% else %}
     {% assign page_description = site.short_description %}
   {% endif %}
 
   <title>{{ page_title }}</title>
+  {% if page_description and page_description != "" %}
   <meta name="description" content="{{ page_description }}">
+  {% endif %}
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
@@ -33,13 +37,17 @@
   <meta name="theme-color" content="#121221">
 
   <meta property="og:title" content="{{ page_title }}" />
+  {% if page_description and page_description != "" %}
   <meta property="og:description" content="{{ page_description }}" />
+  {% endif %}
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{ site.url }}{{ page.url | default: '/' }}" />
   <meta property="og:image" content="{{ site.url }}/assets/img/MRBanner.jpg" />
 
   <meta name="twitter:card" content="summary_large_image">  
   <meta name="twitter:title" content="{{ page_title }}" />
+  {% if page_description and page_description != "" %}
   <meta name="twitter:description" content="{{ page_description }}" />
+  {% endif %}
   <meta name="twitter:image" content="{{ site.url }}/assets/img/MRBanner.jpg" />
 </head>
