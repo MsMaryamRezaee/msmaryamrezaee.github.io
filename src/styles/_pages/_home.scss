@@ -124,9 +124,275 @@
   }
 
 
-  // --- 3. Homepage Logo Layout ---
-  .particles-wrapper > .logo-animation-container {
-    margin: 150px auto 200px auto;
+  // --- 3. Homepage Signature Showcase (Portrait + Monogram) ---
+  #signature {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+
+    .page-section.signature-showcase {
+      margin: 90px auto 120px auto;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: minmax(115px, 42%) 1fr;
+      gap: 20px;
+      align-items: center;
+      pointer-events: none;
+
+      // Release .js-reveal will-change layer so descendant backdrop-filter blurs particles properly
+      &.is-visible {
+        will-change: auto !important;
+      }
+
+      @media only screen and (min-width: 768px) {
+        margin: 140px auto 180px auto;
+        grid-template-columns: 280px 1fr;
+        gap: 56px;
+      }
+
+      @media only screen and (min-width: 900px) {
+        grid-template-columns: 300px 1fr;
+        gap: 64px;
+      }
+    }
+
+    .signature-portrait-frame {
+      position: relative;
+      padding: 8px;
+      pointer-events: auto;
+
+      @media only screen and (min-width: 768px) {
+        padding: 12px;
+      }
+
+      // Viewfinder corner brackets echoing the About page frame
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        box-sizing: border-box;
+        z-index: 2;
+        pointer-events: none;
+        transition:
+          height 0.3s cubic-bezier(0.5, 0, 0.1, 1),
+          width 0.3s cubic-bezier(0.5, 0, 0.1, 1) 0.15s,
+          border-color 0.4s ease;
+
+        @media only screen and (min-width: 768px) {
+          width: 36px;
+          height: 36px;
+          border-radius: 12px;
+        }
+      }
+
+      &::before {
+        top: 0;
+        right: 0;
+        border-top-color: $line;
+        border-right-color: $line;
+      }
+
+      &::after {
+        bottom: 0;
+        left: 0;
+        border-bottom-color: $line;
+        border-left-color: $line;
+      }
+
+      &:hover {
+        &::before,
+        &::after {
+          width: 100%;
+          height: 100%;
+          transition:
+            width 0.25s cubic-bezier(0.2, 1, 0.3, 1),
+            height 0.25s cubic-bezier(0.2, 1, 0.3, 1) 0.15s,
+            border-color 0.3s ease;
+        }
+
+        &::before {
+          border-top-color: $accent;
+          border-right-color: $accent;
+        }
+
+        &::after {
+          border-bottom-color: $accent;
+          border-left-color: $accent;
+        }
+
+        .signature-portrait-inner img {
+          filter: saturate(0.95) brightness(0.98) contrast(1.06);
+        }
+      }
+    }
+
+    .signature-portrait-inner {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba($accent, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      background-color: $main;
+
+      // Mobile keeps the full ultra-tall ratio, scaled down beside the logo;
+      // Desktop trims the brightest top trees/sky while keeping the green arches.
+      @media only screen and (min-width: 768px) {
+        aspect-ratio: 7 / 10;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: saturate(0.84) brightness(0.9) contrast(1.05);
+        transition: filter 0.45s ease;
+
+        @media only screen and (min-width: 768px) {
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 94%;
+        }
+      }
+
+      // Soft vignette & bottom fade to blend sunlit stone/foliage into #0B0B14
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(to top, rgba($main, 0.85) 0%, rgba($main, 0.25) 20%, transparent 42%),
+          radial-gradient(ellipse at center, transparent 58%, rgba($main, 0.45) 100%);
+      }
+    }
+
+    .signature-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      pointer-events: none;
+
+      @media only screen and (min-width: 768px) {
+        gap: 32px;
+      }
+
+      .logo-animation-container {
+        margin: 0 auto;
+        --logo-scale: clamp(110px, 32vw, 155px);
+
+        @media only screen and (min-width: 768px) {
+          --logo-scale: 245px;
+        }
+
+        @media only screen and (min-width: 900px) {
+          --logo-scale: 270px;
+        }
+      }
+    }
+
+    .signature-divider {
+      display: block;
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba($accent, 0.55), transparent);
+
+      @media only screen and (min-width: 768px) {
+        width: 72px;
+      }
+    }
+
+    .signature-cta {
+      position: relative;
+      overflow: hidden;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba($accent, 0.12), rgba($accent-secondary, 0.2));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transform: translateZ(0);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 8px 22px rgba(0, 0, 0, 0.35);
+      color: $text-primary;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.68rem, 2.5vw, 0.78rem);
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      line-height: 1;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition:
+        transform 0.3s cubic-bezier(0.2, 1, 0.3, 1),
+        box-shadow 0.35s ease,
+        color 0.3s ease,
+        background 0.35s ease;
+
+      // Soft diagonal sheen sweeping across on hover
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.55s ease;
+        pointer-events: none;
+      }
+
+      span,
+      i {
+        position: relative;
+        top: 0.5px;
+      }
+
+      i {
+        font-size: 0.85em;
+        color: $accent;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      &:hover,
+      &:active {
+        background: linear-gradient(135deg, $accent, color.adjust($accent-secondary, $lightness: 14%));
+        color: $main;
+        transform: translateY(-2px) translateZ(0);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          0 8px 26px rgba($accent, 0.36);
+
+        &::before {
+          left: 140%;
+        }
+
+        i {
+          color: $main;
+          transform: translateX(4px);
+        }
+      }
+
+      @media only screen and (min-width: 768px) {
+        padding: 13px 26px;
+        font-size: 0.82rem;
+        letter-spacing: 1.6px;
+        gap: 10px;
+      }
+    }
   }
 
 
