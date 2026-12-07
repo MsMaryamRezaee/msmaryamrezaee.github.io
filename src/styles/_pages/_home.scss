@@ -134,8 +134,9 @@
       margin: 90px auto 120px auto;
       max-width: 780px;
       display: grid;
-      grid-template-columns: minmax(115px, 42%) 1fr;
-      gap: 20px;
+      grid-template-columns: clamp(130px, 35vw, 220px) auto;
+      justify-content: center;
+      gap: clamp(24px, calc(20vw - 50px), 64px);
       align-items: center;
       pointer-events: none;
 
@@ -146,13 +147,11 @@
 
       @media only screen and (min-width: 768px) {
         margin: 140px auto 180px auto;
-        grid-template-columns: 280px 1fr;
-        gap: 56px;
-      }
-
-      @media only screen and (min-width: 900px) {
-        grid-template-columns: 300px 1fr;
-        gap: 64px;
+        grid-template-columns: clamp(240px, 28vw, 300px) auto;
+        justify-content: center;
+        box-sizing: border-box;
+        padding-right: clamp(24px, 4.5vw, 56px);
+        gap: clamp(56px, calc(28vw - 130px), 145px);
       }
     }
 
@@ -165,14 +164,14 @@
         padding: 12px;
       }
 
-      // Viewfinder corner brackets echoing the About page frame
+      // Viewfinder corner brackets matching the 1px $text-primary signature stroke
       &::before,
       &::after {
         content: '';
         position: absolute;
         width: 26px;
         height: 26px;
-        border: 2px solid transparent;
+        border: 1px solid transparent;
         border-radius: 10px;
         box-sizing: border-box;
         z-index: 2;
@@ -192,15 +191,15 @@
       &::before {
         top: 0;
         right: 0;
-        border-top-color: $line;
-        border-right-color: $line;
+        border-top-color: rgba($text-primary, 0.4);
+        border-right-color: rgba($text-primary, 0.4);
       }
 
       &::after {
         bottom: 0;
         left: 0;
-        border-bottom-color: $line;
-        border-left-color: $line;
+        border-bottom-color: rgba($text-primary, 0.4);
+        border-left-color: rgba($text-primary, 0.4);
       }
 
       &:hover {
@@ -215,13 +214,13 @@
         }
 
         &::before {
-          border-top-color: $accent;
-          border-right-color: $accent;
+          border-top-color: $text-primary;
+          border-right-color: $text-primary;
         }
 
         &::after {
-          border-bottom-color: $accent;
-          border-left-color: $accent;
+          border-bottom-color: $text-primary;
+          border-left-color: $text-primary;
         }
 
         .signature-portrait-inner img {
@@ -234,7 +233,7 @@
       position: relative;
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba($accent, 0.18);
+      border: 1px solid rgba($text-primary, 0.12);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       background-color: $main;
 
@@ -284,14 +283,10 @@
 
       .logo-animation-container {
         margin: 0 auto;
-        --logo-scale: clamp(110px, 32vw, 155px);
+        --logo-scale: clamp(115px, 28vw, 185px);
 
         @media only screen and (min-width: 768px) {
-          --logo-scale: 245px;
-        }
-
-        @media only screen and (min-width: 900px) {
-          --logo-scale: 270px;
+          --logo-scale: clamp(200px, 25vw, 270px);
         }
       }
     }
