@@ -219,7 +219,7 @@
 
   // --- 3. Homepage Logo Layout ---
   .particles-wrapper > .logo-animation-container {
-    margin: 110px auto 130px auto;
+    margin: 125px auto 130px auto;
     --logo-scale: clamp(190px, 52vw, 260px);
 
     @media only screen and (min-width: $cut) {
