@@ -1,0 +1,40 @@
+{% assign project = include.project %}
+<article class="hl-card hl-project-card">
+  <div class="hl-project-bar">
+    <span class="hl-project-kind">
+      <i class="{{ project.icon | default: 'fa-solid fa-code' }}" aria-hidden="true"></i>
+      <span>{{ project.kind | default: 'project' }}</span>
+    </span>
+    <span class="hl-project-status">
+      <span class="hl-status-dot" aria-hidden="true"></span>
+      <span>{{ project.status | default: project.year }}</span>
+    </span>
+  </div>
+
+  <div class="hl-project-body">
+    <h3 class="hl-card-title hl-project-title">{{ project.title }}</h3>
+
+    {% if project.summary %}
+      <p class="hl-card-summary hl-project-desc">{{ project.summary }}</p>
+    {% endif %}
+
+    {% if project.stack and project.stack.size > 0 %}
+      <div class="hl-project-stack">
+        {% for tech in project.stack limit: 4 %}
+          <span class="hl-stack-pill">{{ tech }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="hl-card-footer hl-project-footer">
+    <span class="hl-project-meta">
+      <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+      <span>{{ project.language | default: project.year }}</span>
+    </span>
+    <a href="#" class="btn btn-control btn-xs hl-card-btn wip-link tooltip-left" data-tooltip="System Updating..." aria-disabled="true">
+      <span>Inspect</span>
+      <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

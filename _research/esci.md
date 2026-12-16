@@ -1,5 +1,6 @@
 ---
 layout: research-item
+featured: true
 title: "Sentence-Level Attribution for Black-Box Large Language Model Outputs via Energy-Based Surrogates"
 category: preprint
 category_label: "Preprint"

@@ -268,6 +268,7 @@ html.has-cosmic-scrollbar {
     left: 0;
     right: 0;
     cursor: pointer;
+    z-index: 0;
   }
 
   // 1px hairline guide rail
@@ -281,6 +282,8 @@ html.has-cosmic-scrollbar {
     height: 1px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 9999px;
+    pointer-events: none;
+    z-index: 1;
     transition: background-color 0.25s ease;
   }
 
@@ -301,6 +304,8 @@ html.has-cosmic-scrollbar {
   box-shadow: 0 0 5px rgba($accent, 0.25);
   cursor: grab;
   touch-action: none;
+  z-index: 2;
+  will-change: transform;
   transition: height 0.18s ease,
               background-color 0.18s ease,
               box-shadow 0.18s ease;
@@ -328,5 +333,75 @@ html.has-cosmic-scrollbar {
     cursor: grabbing;
     background: #c4b5fd;
     box-shadow: 0 0 8px rgba($accent, 0.7);
+  }
+}
+
+// ----------------------------------------------------
+// 5. Compact Horizontal Pill Scrollbar Variant (For Shelves & Cards)
+// ----------------------------------------------------
+.cosmic-h-scrollbar--compact {
+  width: min(240px, 56%);
+  height: 22px;
+  margin: 10px auto 0 auto;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  .cosmic-h-track {
+    touch-action: none;
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+
+    &::after {
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba($line, 0.28);
+      transition: background-color 0.12s ease-out;
+    }
+  }
+
+  .cosmic-h-thumb {
+    height: 4px;
+    min-width: 36px;
+    background: rgba($accent, 0.72);
+    box-shadow: none;
+    transition: background-color 0.12s ease-out;
+
+    &::before {
+      top: 50%;
+      bottom: auto;
+      height: 22px;
+      transform: translateY(-50%);
+      left: -4px;
+      right: -4px;
+    }
+  }
+
+  &:hover .cosmic-h-track::after,
+  &.is-dragging .cosmic-h-track::after {
+    background: rgba($line, 0.46);
+  }
+
+  &:hover .cosmic-h-thumb,
+  .cosmic-h-thumb:hover {
+    height: 4px;
+    background: $accent;
+    box-shadow: none;
+  }
+
+  .cosmic-h-thumb:active,
+  &.is-dragging .cosmic-h-thumb {
+    height: 4px;
+    cursor: grabbing;
+    background: #c4b5fd;
+    box-shadow: none;
   }
 }

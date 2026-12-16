@@ -1,5 +1,6 @@
 ---
 layout: research-item
+featured: true
 title: "Concept-Based Interpretability for Retrieval-Augmented Generation (RAG) Systems on Large Language Models"
 category: active
 category_label: "Active"

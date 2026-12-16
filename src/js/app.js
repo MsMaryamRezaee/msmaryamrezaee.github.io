@@ -630,4 +630,56 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   })();
 
+  /* 14. Highlights Horizontal Shelf Edge Fades */
+  const shelfFrames = document.querySelectorAll('.shelf-track-frame');
+  if (shelfFrames.length > 0) {
+    shelfFrames.forEach(frame => {
+      const track = frame.querySelector('.shelf-track');
+      if (!track) return;
+
+      let fadeRaf = null;
+      let cachedMaxScroll = 0;
+      let lastCanLeft = null;
+      let lastCanRight = null;
+
+      const updateEdgeFades = () => {
+        const scrollLeft = track.scrollLeft;
+        const canLeft = scrollLeft > 4;
+        const canRight = cachedMaxScroll > 4 && scrollLeft < cachedMaxScroll - 4;
+        if (canLeft !== lastCanLeft) {
+          frame.classList.toggle('can-scroll-left', canLeft);
+          lastCanLeft = canLeft;
+        }
+        if (canRight !== lastCanRight) {
+          frame.classList.toggle('can-scroll-right', canRight);
+          lastCanRight = canRight;
+        }
+      };
+
+      const measureBounds = () => {
+        cachedMaxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        updateEdgeFades();
+      };
+
+      track.addEventListener('scroll', () => {
+        if (!fadeRaf) {
+          fadeRaf = requestAnimationFrame(() => {
+            updateEdgeFades();
+            fadeRaf = null;
+          });
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', measureBounds, { passive: true });
+      window.addEventListener('load', measureBounds, { passive: true });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(measureBounds);
+        ro.observe(track);
+      }
+
+      measureBounds();
+    });
+  }
+
 }, false);

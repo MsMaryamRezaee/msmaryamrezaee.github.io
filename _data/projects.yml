@@ -1,0 +1,58 @@
+# Featured & showcase projects for the Homepage Highlights shelf and future /projects page.
+# Set `featured: true` on any entry to display it in the Homepage Projects shelf.
+# Schema:
+#   title:    Project display title
+#   featured: true | false
+#   kind:     Short category/build tag (e.g. neurosymbolic-ai, llm-evaluation, mechanistic-xai)
+#   icon:     Font Awesome icon class
+#   year:     Year string
+#   status:   Short status label (e.g. Implementation, Benchmark, Framework)
+#   language: Primary language or medium
+#   summary:  Concise description (1–3 sentences)
+#   stack:    List of 3–4 short tech/skill pills
+#   url:      Target project URL (placeholder "#" until /projects is live)
+
+- title: "Neurosymbolic VQA Program Generator"
+  featured: true
+  kind: "neurosymbolic-ai"
+  icon: "fa-solid fa-microchip"
+  year: "2025"
+  status: "Implementation"
+  language: "Python"
+  summary: "Neurosymbolic VQA on CLEVR translating natural language questions into executable symbolic programs via Supervised Learning, REINFORCE, and LLM In-Context Learning."
+  stack:
+    - "PyTorch"
+    - "CLEVR"
+    - "REINFORCE"
+    - "LLMs"
+  url: "#"
+
+- title: "LLM Math Reasoning Analysis"
+  featured: true
+  kind: "llm-evaluation"
+  icon: "fa-solid fa-square-root-variable"
+  year: "2025"
+  status: "Benchmark"
+  language: "Python"
+  summary: "Systematic benchmark of 7 prompting strategies—including Zero-Shot CoT, Few-Shot, and Self-Consistency—for Mistral-7B on multi-step GSM8K math problems."
+  stack:
+    - "Mistral-7B"
+    - "GSM8K"
+    - "CoT"
+    - "Self-Consistency"
+  url: "#"
+
+- title: "Interpretable Neural Basis Decomposition"
+  featured: true
+  kind: "mechanistic-xai"
+  icon: "fa-solid fa-wave-square"
+  year: "2025"
+  status: "Framework"
+  language: "Python"
+  summary: "Mechanistic interpretability framework deconstructing neural networks into weighted ReLU basis functions to visualize and test the Universal Approximation Theorem."
+  stack:
+    - "PyTorch"
+    - "ReLU Basis"
+    - "UAT"
+    - "XAI"
+  url: "#"

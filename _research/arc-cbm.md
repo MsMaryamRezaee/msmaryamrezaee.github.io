@@ -1,5 +1,6 @@
 ---
 layout: research-item
+featured: true
 title: "Arc-CBM: Prototype-Grounded Concept Bottlenecks with Manifold-Grounded Visual Auditing for Medical Image Analysis"
 category: active
 category_label: "Active"

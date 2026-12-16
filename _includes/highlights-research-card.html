@@ -1,0 +1,56 @@
+{% assign item = include.item %}
+<article class="hl-card hl-research-card">
+  <div class="hl-research-meta">
+    <span class="hl-cat-badge">
+      <span class="hl-cat-dot" aria-hidden="true"></span>
+      <span>{{ item.category_label | default: item.category | capitalize }}</span>
+    </span>
+    {% if item.date %}
+      <span class="hl-year">{{ item.date | date: "%Y" }}</span>
+    {% endif %}
+  </div>
+
+  <h3 class="hl-card-title">
+    <a href="{{ item.url }}">{{ item.title }}</a>
+  </h3>
+
+  {% if item.venue_short %}
+    <div class="hl-research-context">
+      <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+      <span>{{ item.venue_short }}</span>
+    </div>
+  {% elsif item.status %}
+    <div class="hl-research-context">
+      <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>
+      <span>{{ item.status }}</span>
+    </div>
+  {% endif %}
+
+  <p class="hl-card-summary">{{ item.summary | default: item.excerpt | strip_html | truncatewords: 30 }}</p>
+
+  {% if item.tags and item.tags.size > 0 %}
+    <div class="hl-research-tags">
+      {% for tag in item.tags limit: 3 %}
+        <span class="hl-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="hl-card-footer">
+    {% assign lead_role = "" %}
+    {% if item.authors %}
+      {% for author in item.authors %}
+        {% if author.highlight and author.role %}
+          {% assign lead_role = author.role %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if lead_role != "" %}
+      <span class="hl-role">{{ lead_role }}</span>
+    {% endif %}
+    <a href="{{ item.url }}" class="btn btn-secondary btn-xs hl-card-btn">
+      <span>Explore</span>
+      <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

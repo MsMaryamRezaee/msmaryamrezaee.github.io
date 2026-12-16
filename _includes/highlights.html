@@ -1,85 +1,59 @@
 <div class="full-width-header">
   <div class="page-section">
-
     <h1>Selected Highlights</h1>
-    
   </div>
 </div>
 
-<div class="page-section">
-  <div class="highlights-grid">
-
-    <div class="highlight-card js-reveal">
-      <div class="highlight-header">
-        <span class="highlight-type"><i class="fa-solid fa-hourglass-half"></i> Under Review at IEEE TNNLS</span>
-      </div>
-      <h3 class="highlight-title">Sentence-Level Attribution for Black-Box Large Language Model Outputs via Energy-Based Surrogates</h3>
-      <p class="highlight-desc">Tackles the critical interpretability challenge of closed-API LLMs. We propose a model-agnostic framework that uses an energy model to score prompt-response consistency. This energy trains a lightweight interpreter into an efficient, standalone tool that explains LLM outputs by quantifying prompt influence—all without further API calls.</p>
-      <div class="highlight-tags">
-        <span>LLMs</span>
-        <span>Interpretability</span>
-        <span>XAI</span>
-        <span>EBMs</span>
-        <span>Black-Box</span>
-      </div>
-      <div class="highlight-footer">
-        <a class="btn btn-secondary btn-block" href="https://arxiv.org/abs/2608.02879" target="_blank" rel="noopener noreferrer"><span>arXiv Preprint</span></a>
-      </div>
+<div class="page-section highlights-shelves">
+  {% assign featured_research = site.research | where: "featured", true | sort: "date" | reverse %}
+  <div class="highlights-shelf highlights-shelf--research js-reveal">
+    <div class="shelf-header">
+      <h2 class="shelf-title">
+        <span class="shelf-node" aria-hidden="true"></span>
+        <span class="shelf-title-text">Research</span>
+      </h2>
+      <a href="/research" class="btn btn-surface btn-sm btn-pill shelf-see-all">
+        <span>See All</span>
+        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+      </a>
     </div>
 
-    <div class="highlight-card js-reveal">
-      <div class="highlight-header">
-        <span class="highlight-type"><i class="fa-solid fa-flask"></i> Active Research Project</span>
-      </div>
-      <h3 class="highlight-title">Concept-Based Interpretability for RAG Systems</h3>
-      <p class="highlight-desc">Investigating the use of Concept Bottleneck Models (CBMs) to explain internal generation processes as a Research Mentor in the Trustworthy and Generative ML Lab. This work aims to enhance the transparency and traceability of RAG outputs by extracting and tracing concepts using Concept Activation Vectors (CAV) and ACE.</p>
-      <div class="highlight-tags">
-        <span>LLMs</span>
-        <span>RAG</span>
-        <span>XAI</span>
-        <span>CBMs</span>
-      </div>
-      <div class="highlight-footer">
-        <a class="btn btn-secondary btn-block wip-link" href="#" data-tooltip="System Updating..."><span>View (Coming Soon)</span></a>
+    <div class="shelf-track-frame">
+      <div class="shelf-track horizontal-scroll-container" data-scrollbar-variant="compact" tabindex="0" role="region" aria-label="Featured research">
+        {% if featured_research.size > 0 %}
+          {% for item in featured_research %}
+            {% include highlights-research-card.html item=item %}
+          {% endfor %}
+        {% else %}
+          <p class="shelf-empty">No featured research items yet.</p>
+        {% endif %}
       </div>
     </div>
+  </div>
 
-    <div class="highlight-card js-reveal">
-      <div class="highlight-header">
-        <span class="highlight-type"><i class="fa-solid fa-scroll"></i> Theoretical Research Paper</span>
-      </div>
-      <h3 class="highlight-title">A Neuro-Symbolic Architecture for Translating Literary Formulas into Coherent Narrative Generation</h3>
-      <p class="highlight-desc">Proposes a “Director-Actor” architecture to solve the “wandering plot” problem in LLMs. We operationalize literary theory into computational algorithms—modeling dramatic arcs via Signal Processing, Gated FSMs, and A* Search—framing narrative as an Active Inference optimization task.</p>
-      <div class="highlight-tags">
-        <span>Neurosymbolic AI</span>
-        <span>Cognitive Modeling</span>
-        <span>Algorithms</span>
-        <span>Computational Narratology</span>
-        <span>Active Inference</span>
-      </div>
-      <div class="highlight-footer">
-        <a class="btn btn-secondary btn-block" href="/assets/files/projects/courses/FromArchetypesToAlgorithms.pdf" target="_blank" rel="noopener noreferrer"><span>View Manuscript</span></a>
-      </div>
+  {% assign featured_projects = site.data.projects | where: "featured", true %}
+  <div class="highlights-shelf highlights-shelf--projects js-reveal">
+    <div class="shelf-header">
+      <h2 class="shelf-title">
+        <span class="shelf-node" aria-hidden="true"></span>
+        <span class="shelf-title-text">Projects</span>
+      </h2>
+      <a href="/projects" class="btn btn-surface btn-sm btn-pill shelf-see-all wip-link tooltip-left" data-tooltip="System Updating..." aria-disabled="true">
+        <span>See All</span>
+        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+      </a>
     </div>
 
-    <div class="highlight-card js-reveal">
-      <div class="highlight-header">
-        <span class="highlight-type"><i class="fa-solid fa-code"></i> Technical Implementation</span>
-      </div>
-      <h3 class="highlight-title">Neurosymbolic VQA Program Generator</h3>
-      <p class="highlight-desc">An exploration of neurosymbolic VQA (Johnson et al., 2017) on the CLEVR dataset. This project implements and compares three distinct strategies for translating natural language questions into executable symbolic programs: Supervised Learning (LSTM/Transformer), Reinforcement Learning (REINFORCE), and In-Context Learning (LLM).</p>
-      <div class="highlight-tags">
-        <span>Neurosymbolic AI</span>
-        <span>VQA</span>
-        <span>Program Synthesis</span>
-        <span>Reinforcement Learning</span>
-        <span>In-Context Learning</span>
-        <span>LLMs</span>
-      </div>
-      <div class="highlight-footer">
-        <a class="btn btn-secondary btn-block" href="https://github.com/msmrexe/neurosymbolic-vqa-program-generator" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span></a>
+    <div class="shelf-track-frame">
+      <div class="shelf-track horizontal-scroll-container" data-scrollbar-variant="compact" tabindex="0" role="region" aria-label="Featured projects">
+        {% if featured_projects.size > 0 %}
+          {% for project in featured_projects %}
+            {% include highlights-project-card.html project=project %}
+          {% endfor %}
+        {% else %}
+          <p class="shelf-empty">No featured projects yet.</p>
+        {% endif %}
       </div>
     </div>
-
   </div>
 </div>

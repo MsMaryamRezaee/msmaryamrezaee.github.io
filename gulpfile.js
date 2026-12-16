@@ -98,7 +98,7 @@ gulp.task('js', function() {
 gulp.task('watch', function() {
   gulp.watch('src/styles/**/*.scss', gulp.series(['sass', 'jekyll-rebuild']));
   gulp.watch('src/js/**/*.js', gulp.series(['js', 'jekyll-rebuild']));
-  gulp.watch(['*.html', '*.md', '_includes/**/*.html', '_layouts/**/*.html'], gulp.series(['jekyll-rebuild']));
+  gulp.watch(['*.html', '*.md', '_includes/**/*.html', '_layouts/**/*.html', '_research/**/*.md', '_data/**/*'], gulp.series(['jekyll-rebuild']));
 });
 
 /*

@@ -1,5 +1,6 @@
 ---
 layout: research-item
+featured: true
 title: "Interpretability in Generative Models: Investigating the Mechanisms Behind Output Generation in Large Language Models"
 category: print
 category_label: "Print"

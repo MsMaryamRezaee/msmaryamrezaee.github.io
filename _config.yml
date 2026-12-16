@@ -36,5 +36,6 @@ defaults:
       type: "research"
     values:
       description: ""
+      featured: false
 
 exclude: ['package.json', 'package-lock.json', 'src' , 'node_modules', 'gulpfile.js']

@@ -1,5 +1,6 @@
 ---
 layout: research-item
+featured: true
 title: "A Neurosymbolic Architecture for Coherent Narrative Generation"
 category: preprint
 category_label: "Preprint"

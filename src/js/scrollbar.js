@@ -213,8 +213,12 @@
       container.classList.add('has-custom-h-scrollbar');
 
       // Create horizontal pill scrollbar
+      const isCompact = container.dataset.scrollbarVariant === 'compact';
+
       const hWrapper = document.createElement('div');
-      hWrapper.className = 'cosmic-h-scrollbar';
+      hWrapper.className = isCompact
+        ? 'cosmic-h-scrollbar cosmic-h-scrollbar--compact'
+        : 'cosmic-h-scrollbar';
       hWrapper.setAttribute('aria-hidden', 'true');
 
       const hTrack = document.createElement('div');
@@ -230,16 +234,29 @@
       container.parentNode.insertBefore(hWrapper, container.nextSibling);
 
       let isDraggingH = false;
+      let trackPress = null;
       let dragStartX = 0;
       let dragStartScrollLeft = 0;
       let hMaxScroll = 0;
       let hMaxThumbLeft = 0;
       let hThumbWidth = 36;
       let hTrackWidth = 0;
-      let hScrollRaf = null;
-      let hDragRaf = null;
-      let targetScrollLeft = 0;
       let hIdleTimer = null;
+
+      function setThumbByScrollLeft(scrollLeft) {
+        if (hMaxScroll <= 0 || hMaxThumbLeft <= 0) return;
+        const progress = Math.max(0, Math.min(1, scrollLeft / hMaxScroll));
+        const thumbLeft = progress * hMaxThumbLeft;
+        hThumb.style.transform = `translate3d(${thumbLeft}px, -50%, 0)`;
+      }
+
+      function getScrollLeftForClientX(clientX) {
+        const trackRect = hTrack.getBoundingClientRect();
+        const clickX = clientX - trackRect.left;
+        const targetThumbLeft = clickX - hThumbWidth / 2;
+        const progress = Math.max(0, Math.min(1, targetThumbLeft / hMaxThumbLeft));
+        return Math.max(0, Math.min(hMaxScroll, progress * hMaxScroll));
+      }
 
       function updateHGeometry() {
         const scrollWidth = container.scrollWidth;
@@ -255,88 +272,98 @@
         hTrackWidth = hTrack.clientWidth;
         if (hTrackWidth <= 0) return;
 
+        const maxThumbRatio = isCompact ? 0.45 : 0.75;
+        const minThumbWidth = 36;
         const rawThumbWidth = (clientWidth / scrollWidth) * hTrackWidth;
-        hThumbWidth = Math.max(36, Math.min(rawThumbWidth, hTrackWidth * 0.75));
+        hThumbWidth = Math.max(minThumbWidth, Math.min(rawThumbWidth, hTrackWidth * maxThumbRatio));
         hMaxThumbLeft = Math.max(1, hTrackWidth - hThumbWidth);
 
         hThumb.style.width = `${hThumbWidth}px`;
-        updateHThumbPosition();
-      }
-
-      function updateHThumbPosition() {
-        if (hMaxScroll <= 0 || hMaxThumbLeft <= 0) return;
-        const currentScrollLeft = container.scrollLeft;
-        const progress = Math.max(0, Math.min(1, currentScrollLeft / hMaxScroll));
-        const currentThumbLeft = progress * hMaxThumbLeft;
-        hThumb.style.transform = `translate3d(${currentThumbLeft}px, -50%, 0)`;
+        setThumbByScrollLeft(container.scrollLeft);
       }
 
       container.addEventListener('scroll', () => {
-        if (!hScrollRaf) {
-          hScrollRaf = requestAnimationFrame(() => {
-            updateHThumbPosition();
-            hWrapper.classList.add('is-scrolling');
-            if (hIdleTimer) clearTimeout(hIdleTimer);
-            hIdleTimer = setTimeout(() => {
-              if (!isDraggingH) hWrapper.classList.remove('is-scrolling');
-            }, 1200);
-            hScrollRaf = null;
-          });
-        }
+        if (isDraggingH) return;
+        setThumbByScrollLeft(container.scrollLeft);
+        hWrapper.classList.add('is-scrolling');
+        if (hIdleTimer) clearTimeout(hIdleTimer);
+        hIdleTimer = setTimeout(() => {
+          if (!isDraggingH) hWrapper.classList.remove('is-scrolling');
+        }, 1200);
       }, { passive: true });
 
-      hThumb.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        hThumb.setPointerCapture(e.pointerId);
-        isDraggingH = true;
-        dragStartX = e.clientX;
-        dragStartScrollLeft = container.scrollLeft;
-        hWrapper.classList.add('is-dragging');
-      });
+      hTrack.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (hMaxScroll <= 0 || hMaxThumbLeft <= 0) return;
 
-      hThumb.addEventListener('pointermove', (e) => {
-        if (!isDraggingH || hMaxThumbLeft <= 0) return;
         e.preventDefault();
-        const deltaX = e.clientX - dragStartX;
-        const scrollRatio = deltaX / hMaxThumbLeft;
-        targetScrollLeft = Math.max(0, Math.min(hMaxScroll, dragStartScrollLeft + scrollRatio * hMaxScroll));
+        try {
+          hTrack.setPointerCapture(e.pointerId);
+        } catch (err) {}
 
-        if (!hDragRaf) {
-          hDragRaf = requestAnimationFrame(() => {
-            container.scrollLeft = targetScrollLeft;
-            hDragRaf = null;
+        const hitThumb = e.target === hThumb || hThumb.contains(e.target);
+        if (hitThumb) {
+          isDraggingH = true;
+          trackPress = null;
+          hWrapper.classList.add('is-dragging');
+          dragStartX = e.clientX;
+          dragStartScrollLeft = container.scrollLeft;
+        } else {
+          isDraggingH = false;
+          trackPress = { startX: e.clientX };
+          container.scrollTo({
+            left: getScrollLeftForClientX(e.clientX),
+            behavior: 'smooth'
           });
         }
+      });
+
+      hTrack.addEventListener('pointermove', (e) => {
+        if (hMaxThumbLeft <= 0) return;
+
+        if (!isDraggingH && trackPress) {
+          if (Math.abs(e.clientX - trackPress.startX) <= 5) return;
+          isDraggingH = true;
+          trackPress = null;
+          hWrapper.classList.add('is-dragging');
+          const clamped = getScrollLeftForClientX(e.clientX);
+          container.scrollLeft = clamped;
+          setThumbByScrollLeft(clamped);
+          dragStartX = e.clientX;
+          dragStartScrollLeft = clamped;
+          return;
+        }
+
+        if (!isDraggingH) return;
+        e.preventDefault();
+
+        const deltaX = e.clientX - dragStartX;
+        const scrollRatio = deltaX / hMaxThumbLeft;
+        const nextScrollLeft = Math.max(0, Math.min(hMaxScroll, dragStartScrollLeft + scrollRatio * hMaxScroll));
+
+        container.scrollLeft = nextScrollLeft;
+        setThumbByScrollLeft(nextScrollLeft);
       });
 
       function endHDrag(e) {
-        if (!isDraggingH) return;
+        if (!isDraggingH && !trackPress) return;
         isDraggingH = false;
+        trackPress = null;
         try {
-          hThumb.releasePointerCapture(e.pointerId);
+          hTrack.releasePointerCapture(e.pointerId);
         } catch (err) {}
         hWrapper.classList.remove('is-dragging');
       }
 
-      hThumb.addEventListener('pointerup', endHDrag);
-      hThumb.addEventListener('pointercancel', endHDrag);
-
-      hTrack.addEventListener('click', (e) => {
-        if (e.target === hThumb || hThumb.contains(e.target) || hMaxThumbLeft <= 0) return;
-        const trackRect = hTrack.getBoundingClientRect();
-        const clickX = e.clientX - trackRect.left;
-        const targetThumbLeft = clickX - hThumbWidth / 2;
-        const progress = Math.max(0, Math.min(1, targetThumbLeft / hMaxThumbLeft));
-        container.scrollTo({
-          left: progress * hMaxScroll,
-          behavior: 'smooth'
-        });
-      });
+      hTrack.addEventListener('pointerup', endHDrag);
+      hTrack.addEventListener('pointercancel', endHDrag);
 
       window.addEventListener('resize', updateHGeometry, { passive: true });
+      window.addEventListener('load', updateHGeometry, { passive: true });
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(updateHGeometry);
         ro.observe(container);
+        ro.observe(hTrack);
       }
 
       updateHGeometry();

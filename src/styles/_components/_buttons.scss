@@ -105,6 +105,12 @@
       opacity 0.25s ease;
   }
 
+  i.fa-angle-right,
+  i.fa-angle-left {
+    width: auto;
+    min-width: 0;
+  }
+
   .external-icon,
   i.fa-arrow-up-right-from-square {
     font-size: 0.78em;
@@ -395,6 +401,12 @@
   gap: 6px;
   border-radius: 6px;
   letter-spacing: 0.3px;
+
+  &:has(> i.fa-angle-right:last-child) {
+    padding-left: 13px;
+    padding-right: 9px;
+    gap: 5px;
+  }
 }
 
 .btn-sm {
@@ -403,6 +415,28 @@
   gap: 7px;
   border-radius: 6px;
   letter-spacing: 0.4px;
+
+  &:has(> i.fa-angle-right:last-child) {
+    padding-left: 16px;
+    padding-right: 12px;
+    gap: 6px;
+
+    &.btn-pill {
+      padding-left: 17px;
+      padding-right: 13px;
+    }
+  }
+}
+
+.btn-sm,
+.btn-xs {
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled) {
+    i.fa-angle-right,
+    i.fa-arrow-right,
+    i.fa-arrow-right-long {
+      transform: translateX(3px);
+    }
+  }
 }
 
 .btn-lg {
