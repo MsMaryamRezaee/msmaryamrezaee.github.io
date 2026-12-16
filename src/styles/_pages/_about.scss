@@ -284,13 +284,14 @@
   .photo-wrapper {
     position: relative;
     width: 100%;
-    max-width: 280px;
+    max-width: 310px;
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 0 auto;
 
     @media only screen and (min-width: 900px) {
+      max-width: 280px;
       margin-top: 7px; // Locks frame border to the top circuit trace line
     }
   }
@@ -477,7 +478,7 @@
   // --- 4.1. Interactive Two-Photo Layered Gallery ---
   .about-photo-deck {
     position: relative;
-    width: 225px;
+    width: clamp(238px, 68vw, 276px);
     aspect-ratio: 3 / 4;
     margin: 0 auto 14px auto;
     transform: translateX(-16px); // Leaves room on the right for the peeking card
@@ -682,30 +683,46 @@
 
   // --- 4.2. Language Badges ---
   .language-tags {
-    position: static;
+    position: absolute;
+    top: 14px;
+    left: -12px;
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 24px;
-    z-index: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    z-index: 6;
+    pointer-events: none;
+
+    @media only screen and (min-width: 900px) {
+      top: 16px;
+      right: -16px;
+      left: auto;
+      align-items: flex-end;
+      gap: 10px;
+    }
   }
 
   .lang-tag {
-    background: color.change(color.adjust($main, $lightness: 5%), $alpha: 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba($accent, 0.3);
-    padding: 8px 16px;
-    border-radius: 20px;
-    display: flex;
+    pointer-events: auto;
+    background: color.change(color.adjust($main, $lightness: 5%), $alpha: 0.58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba($accent, 0.35);
+    padding: 6px 11px;
+    border-radius: 999px;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 0;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 1px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      padding 0.3s ease;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -717,19 +734,46 @@
       -webkit-user-select: none;
     }
 
-    &:hover {
-      transform: translateY(-2px);
+    &:hover,
+    &:focus,
+    &:focus-visible,
+    &:active {
       border-color: $accent;
+      background: color.change(color.adjust($main, $lightness: 6%), $alpha: 0.8);
+      padding: 6px 13px;
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.42),
+        0 0 12px rgba($accent, 0.22);
+      outline: none;
+
+      .lang-level {
+        max-width: 110px;
+        opacity: 1;
+        margin-left: 8px;
+      }
     }
 
     .lang-id {
       font-weight: 700;
       color: $accent;
+      line-height: 1;
     }
 
     .lang-level {
-      color: rgba($text-primary, 0.8);
-      font-size: 0.7rem;
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-left: 0;
+      color: rgba($text-primary, 0.88);
+      font-size: 0.68rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      transition:
+        max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 

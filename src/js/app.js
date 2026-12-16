@@ -74,11 +74,24 @@ const particleConfig = {
 document.addEventListener("DOMContentLoaded", function () {
   
   /* 1. Initialize SweetScroll */
-  new SweetScroll({
-    offset: -150 /* Stops the scroll early to leave room for the sticky nav */
+  function getScrollOffset() {
+    return window.innerWidth <= 550 ? -115 : -150;
+  }
+
+  let currentScrollOffset = getScrollOffset();
+  const sweetScroll = new SweetScroll({
+    offset: currentScrollOffset /* Stops the scroll early to leave room for the sticky nav */
   });
 
   
+  window.addEventListener('resize', () => {
+    const nextOffset = getScrollOffset();
+    if (nextOffset !== currentScrollOffset) {
+      currentScrollOffset = nextOffset;
+      sweetScroll.update({ offset: currentScrollOffset });
+    }
+  }, { passive: true });
+
   /* 2. Initialize all Particle instances SAFELY */
   if (document.getElementById('hero-particles')) {
     particlesJS('hero-particles', particleConfig);
@@ -665,7 +678,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const containers = document.querySelectorAll(
-      '.research-content, .card-summary, .about-bio p, .highlight-desc, .display-content p, #focus .module-body p, .full-width-cta .cta-text p, .text-justified-hyphens'
+      '.research-content, .card-summary, .about-bio p, .highlight-desc, .display-content p, #focus .module-body p, #focus .module-content p, .full-width-cta .cta-text p, .text-justified-hyphens'
     );
 
     containers.forEach(container => {
