@@ -787,4 +787,39 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* 16. About Page Photo Deck Toggle */
+  const photoDeck = document.querySelector('.about-photo-deck');
+  if (photoDeck) {
+    const cards = photoDeck.querySelectorAll('.deck-card');
+    let isAnimating = false;
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (isAnimating || cards.length < 2) return;
+
+        const front = photoDeck.querySelector('.deck-card.is-front');
+        const back = photoDeck.querySelector('.deck-card.is-back');
+        if (!front || !back) return;
+
+        isAnimating = true;
+        front.classList.add('is-exiting');
+        back.classList.add('is-entering');
+
+        setTimeout(() => {
+          front.classList.remove('is-front', 'is-exiting');
+          front.classList.add('is-back');
+
+          back.classList.remove('is-back', 'is-entering');
+          back.classList.add('is-front');
+
+          photoDeck.dataset.active = back.getAttribute('data-index') || '0';
+
+          setTimeout(() => {
+            isAnimating = false;
+          }, 320);
+        }, 200);
+      });
+    });
+  }
+
 }, false);
