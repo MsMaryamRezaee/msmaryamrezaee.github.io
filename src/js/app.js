@@ -756,4 +756,35 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* 15. Hero Profile Links Touch Feedback */
+  const heroProfileLinks = document.querySelectorAll('.hero-profile-link');
+  if (heroProfileLinks.length > 0) {
+    heroProfileLinks.forEach(link => {
+      link.addEventListener('touchstart', () => {
+        if (link._touchTimer) {
+          clearTimeout(link._touchTimer);
+          link._touchTimer = null;
+        }
+        heroProfileLinks.forEach(other => {
+          if (other !== link) {
+            other.classList.remove('is-touched');
+          }
+        });
+        link.classList.add('is-touched');
+      }, { passive: true });
+
+      ['touchend', 'touchcancel'].forEach(evt => {
+        link.addEventListener(evt, () => {
+          if (link._touchTimer) {
+            clearTimeout(link._touchTimer);
+          }
+          link._touchTimer = setTimeout(() => {
+            link.classList.remove('is-touched');
+            link._touchTimer = null;
+          }, 650);
+        }, { passive: true });
+      });
+    });
+  }
+
 }, false);
