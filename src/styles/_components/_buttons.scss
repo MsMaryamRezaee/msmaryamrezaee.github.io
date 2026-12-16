@@ -1,0 +1,422 @@
+@use '../_config/variables' as *;
+@use "sass:color";
+
+/*
+ * =========================================
+ * Modular Button System
+ * =========================================
+ * Variants:
+ *   .btn-signature  - Flagship pill CTA with diagonal sheen
+ *   .btn-primary    - Luminous solid accent CTA
+ *   .btn-secondary  - Dark panel inverting to solid accent on hover
+ *   .btn-surface    - Elevated cyber-tinted surface button
+ *   .btn-control    - Tactile utility, filter toggle, and copy control
+ *
+ * Modifiers:
+ *   .btn-blur       - Frosted-glass backdrop-filter for particle backgrounds
+ *   .btn-xs / .btn-sm / .btn-lg
+ *   .btn-pill       - Full capsule border radius
+ *   .btn-block      - Full-width flex block
+ */
+
+@mixin btn-sheen($opacity: 0.28) {
+  // Guard against [data-tooltip] / .wip-link because _data-tooltip.scss uses ::before/::after
+  // and overflow: hidden would clip the tooltip popup.
+  &:not([data-tooltip]):not(.wip-link) {
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, $opacity),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    &:hover:not(.wip-link):not(:disabled):not(.is-disabled)::before,
+    &:active:not(.wip-link):not(:disabled):not(.is-disabled)::before {
+      left: 140%;
+    }
+  }
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 11px 22px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  transition:
+    background 0.3s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s cubic-bezier(0.2, 1, 0.3, 1);
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+
+  > span,
+  > i {
+    position: relative;
+    z-index: 1;
+  }
+
+  i {
+    flex-shrink: 0;
+    font-size: 1em;
+    transition:
+      transform 0.25s cubic-bezier(0.2, 1, 0.3, 1),
+      color 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .external-icon,
+  i.fa-arrow-up-right-from-square {
+    font-size: 0.78em;
+    opacity: 0.8;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled) {
+    i.fa-angle-right,
+    i.fa-arrow-right,
+    i.fa-arrow-right-long {
+      transform: translateX(4px);
+    }
+
+    i.fa-angle-left,
+    i.fa-arrow-left,
+    i.fa-arrow-left-long {
+      transform: translateX(-4px);
+    }
+
+    .external-icon,
+    i.fa-arrow-up-right-from-square {
+      transform: translate(2px, -2px);
+      opacity: 1;
+    }
+  }
+
+  &.wip-link,
+  &:disabled,
+  &.is-disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+  }
+}
+
+/* --- 1. Flagship Pill CTA --- */
+.btn-signature {
+  @include btn-sheen(0.28);
+  border-radius: 999px;
+  padding: 13px 26px;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: linear-gradient(
+    135deg,
+    color.mix($accent, $main, 16%),
+    color.mix($accent-secondary, $main, 26%)
+  );
+  border: 1px solid rgba($accent, 0.26);
+  color: $text-primary;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 22px rgba(0, 0, 0, 0.35);
+
+  i {
+    color: $accent;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    background: linear-gradient(
+      135deg,
+      $accent,
+      color.adjust($accent-secondary, $lightness: 14%)
+    );
+    border-color: rgba(255, 255, 255, 0.25);
+    color: $main;
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 8px 26px rgba($accent, 0.38);
+
+    i {
+      color: $main;
+
+      &:not(.fa-angle-right):not(.fa-arrow-right):not(.fa-arrow-right-long):not(.fa-angle-left):not(.fa-arrow-left):not(.fa-arrow-left-long):not(.external-icon):not(.fa-arrow-up-right-from-square) {
+        transform: scale(1.08);
+      }
+    }
+  }
+
+  &.btn-blur {
+    background: linear-gradient(
+      135deg,
+      rgba($accent, 0.12),
+      rgba($accent-secondary, 0.22)
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateZ(0);
+
+    &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+    &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      transform: translateY(-2px) translateZ(0);
+    }
+  }
+}
+
+/* --- 2. Luminous Solid Accent --- */
+.btn-primary {
+  @include btn-sheen(0.22);
+  background: linear-gradient(135deg, color.adjust($accent, $lightness: 3%), $accent);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: $main;
+  box-shadow: 0 3px 14px rgba($accent, 0.28);
+
+  i {
+    color: $main;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    background: color.adjust($accent, $lightness: 8%);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: $main;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba($accent, 0.45);
+  }
+
+  &.btn-blur {
+    background: linear-gradient(
+      135deg,
+      rgba(color.adjust($accent, $lightness: 4%), 0.84),
+      rgba($accent, 0.78)
+    );
+    border-color: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateZ(0);
+
+    &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+    &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      transform: translateY(-2px) translateZ(0);
+    }
+  }
+}
+
+/* --- 3. Dark Panel -> Solid Accent Invert --- */
+.btn-secondary {
+  background: color.change($accent, $alpha: 0.08);
+  border: 1px solid color.adjust($line, $lightness: -12%);
+  color: $text-primary;
+
+  i {
+    color: $accent;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    background: $accent;
+    border-color: $accent;
+    color: $main;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba($accent, 0.36);
+
+    i {
+      color: $main;
+    }
+  }
+
+  &.btn-blur {
+    background: color.change(color.adjust($main, $lightness: 4%), $alpha: 0.45);
+    border-color: rgba($accent, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateZ(0);
+
+    &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+    &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      transform: translateY(-2px) translateZ(0);
+    }
+  }
+}
+
+/* --- 4. Elevated Cyber-Tint Surface --- */
+.btn-surface {
+  background: rgba($accent, 0.05);
+  border: 1px solid rgba($accent, 0.3);
+  color: $text-primary;
+  letter-spacing: 0.9px;
+
+  i {
+    color: $accent;
+    font-size: 1.05em;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    background: rgba($accent, 0.16);
+    border-color: $accent;
+    color: $text-primary;
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.26),
+      0 0 14px rgba($accent, 0.16);
+
+    i:not(.fa-angle-right):not(.fa-arrow-right):not(.fa-arrow-right-long):not(.fa-angle-left):not(.fa-arrow-left):not(.fa-arrow-left-long):not(.external-icon):not(.fa-arrow-up-right-from-square) {
+      transform: scale(1.14);
+    }
+  }
+
+  &.btn-blur {
+    background: rgba($accent, 0.07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateZ(0);
+
+    &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+    &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      transform: translateY(-2px) translateZ(0);
+    }
+  }
+}
+
+/* --- 5. Tactile Utility & Toggle Control --- */
+.btn-control {
+  background: color.change($accent, $alpha: 0.07);
+  border: 1px solid color.adjust($line, $lightness: -15%);
+  border-radius: 6px;
+  color: $text-secondary;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+
+  i {
+    color: $accent;
+  }
+
+  .btn-count {
+    background: color.change($accent, $alpha: 0.15);
+    color: $text-secondary;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled) {
+    background: color.change($accent, $alpha: 0.16);
+    border-color: color.change($accent, $alpha: 0.45);
+    color: $text-primary;
+    transform: translateY(-1px);
+  }
+
+  &.active,
+  &.is-active {
+    background: color.change($accent, $alpha: 0.3);
+    border-color: $accent;
+    color: color.adjust($text-primary, $lightness: 10%);
+
+    .btn-count {
+      background: $accent;
+      color: $main;
+    }
+  }
+
+  &.copied,
+  &.is-success {
+    background: rgba(46, 204, 113, 0.18);
+    border-color: rgba(46, 204, 113, 0.55);
+    color: #2ecc71;
+
+    i {
+      color: #2ecc71;
+    }
+  }
+
+  &.btn-blur {
+    background: color.change(color.adjust($main, $lightness: 4%), $alpha: 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transform: translateZ(0);
+
+    &:hover:not(.wip-link):not(:disabled):not(.is-disabled) {
+      transform: translateY(-1px) translateZ(0);
+    }
+  }
+}
+
+/* --- Size, Shape & Layout Modifiers --- */
+.btn-xs {
+  padding: 4.5px 11px;
+  font-size: 0.76rem;
+  gap: 6px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  gap: 7px;
+  border-radius: 6px;
+  letter-spacing: 0.4px;
+}
+
+.btn-lg {
+  padding: 15px 30px;
+  font-size: 0.94rem;
+  gap: 10px;
+  letter-spacing: 1.5px;
+}
+
+.btn-pill {
+  border-radius: 999px;
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}

@@ -132,6 +132,10 @@
       flex-wrap: wrap;
     }
 
+    > .btn {
+      flex-shrink: 0;
+    }
+
     .heading-glow-title {
       display: flex;
       align-items: center;
@@ -460,29 +464,16 @@
     }
 
     // ------------------------------------------------------------------------
-    // Filter Buttons (.filter-btn)
+    // Filter Buttons (.filter-btn layout & responsive overrides; visual styles in _buttons.scss)
     // ------------------------------------------------------------------------
     .filter-btn {
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
-      background: color.change($accent, $alpha: 0.08);
-      border: 1px solid color.adjust($line, $lightness: -15%);
-      color: $text-secondary;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
 
       // Desktop (> 960px): full spacious padding
       @media only screen and (min-width: 960.02px) {
         padding: 8px 10px;
         font-size: 0.82rem;
-        font-weight: 500;
         gap: 8px;
         min-height: 30px;
       }
@@ -491,7 +482,6 @@
       @media only screen and (min-width: 768px) and (max-width: 960px) {
         padding: 7px 4px;
         font-size: 0.76rem;
-        font-weight: 500;
         gap: 5px;
         min-height: 30px;
       }
@@ -500,7 +490,6 @@
       @media only screen and (min-width: 500.02px) and (max-width: 767.98px) {
         padding: 6px 3px;
         font-size: 0.72rem;
-        font-weight: 500;
         gap: 4px;
         min-height: 30px;
       }
@@ -509,7 +498,6 @@
       @media only screen and (max-width: 500px) {
         padding: 7px 5px;
         font-size: 0.76rem;
-        font-weight: 500;
         gap: 6px;
         min-height: 30px;
       }
@@ -534,13 +522,6 @@
       }
 
       .btn-count {
-        background: color.change($accent, $alpha: 0.15);
-        color: $text-secondary;
-        border-radius: 10px;
-        font-weight: 500;
-        line-height: 1;
-        flex-shrink: 0;
-
         @media only screen and (min-width: 960.02px) {
           font-size: 0.72rem;
           padding: 2px 7px;
@@ -564,25 +545,6 @@
         @media only screen and (max-width: 380px) {
           font-size: 0.62rem;
           padding: 1px 4px;
-        }
-      }
-
-      &:hover {
-        background: color.change($accent, $alpha: 0.16);
-        color: $text-primary;
-        border-color: color.change($accent, $alpha: 0.4);
-        transform: translateY(-1px);
-      }
-
-      &.active {
-        background: color.change($accent, $alpha: 0.3);
-        border-color: $accent;
-        color: color.adjust($text-primary, $lightness: 10%);
-        box-shadow: none;
-
-        .btn-count {
-          background: $accent;
-          color: $main;
         }
       }
     }
@@ -963,92 +925,18 @@
             width: 100%;
           }
 
-          .link-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 8px 12px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: $text-primary;
-            background: color.change($accent, $alpha: 0.1);
-            border: 1px solid color.adjust($line, $lightness: -10%);
-            border-radius: 6px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-
+          .btn {
             @media only screen and (max-width: 499.98px) {
               flex: 1 1 auto;
               min-height: 40px;
-              box-sizing: border-box;
-            }
-
-            @media only screen and (min-width: 500px) {
-              padding: 6px 12px;
-              font-size: 0.82rem;
-            }
-
-            i {
-              color: $accent;
-              font-size: 0.8rem;
-              transform: translateY(-0.5px);
-            }
-
-            &:hover {
-              background: $accent;
-              border-color: color.change($accent, $alpha: 0.4);
-              color: $main;
-              transform: translateY(-1px);
-
-              i {
-                color: $main;
-              }
             }
           }
         }
 
-        .deep-dive-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 6px;
-          padding: 9px 16px;
-          font-size: 0.85rem;
-          font-weight: 500;
-          color: $main;
-          background: $accent;
-          border: 1px solid transparent;
-          border-radius: 6px;
-          text-decoration: none;
-          box-shadow: 0 3px 12px rgba($accent, 0.25);
-          transition: all 0.2s ease;
-
+        > .btn {
           @media only screen and (max-width: 499.98px) {
             width: 100%;
             min-height: 40px;
-            box-sizing: border-box;
-          }
-
-          @media only screen and (min-width: 500) {
-            padding: 7.5px 14px 8px 14px;
-            font-size: 0.88rem;
-          }
-
-          i {
-            transition: transform 0.2s ease;
-            font-size: 0.72rem;
-            margin-top: 1px;
-          }
-
-          &:hover {
-            background: color.adjust($accent, $lightness: 8%);
-            box-shadow: 0 4px 16px rgba($accent, 0.4);
-            transform: translateY(-1px);
-
-            i {
-              transform: translateX(4px);
-            }
           }
         }
       }
@@ -1103,35 +991,6 @@
       @media only screen and (min-width: 600px) {
         margin-bottom: 20px;
         font-size: 0.95rem;
-      }
-    }
-
-    .action-btn,
-    #resetFilterBtn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 22px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: $main;
-      background: $accent;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      cursor: pointer;
-      box-shadow: 0 3px 12px rgba($accent, 0.25);
-      transition: all 0.2s ease;
-      font-family: inherit;
-
-      @media only screen and (min-width: 600px) {
-        font-size: 0.88rem;
-      }
-
-      &:hover {
-        background: color.adjust($accent, $lightness: 8%);
-        box-shadow: 0 4px 16px rgba($accent, 0.4);
-        transform: translateY(-1px);
       }
     }
   }
@@ -1528,45 +1387,10 @@
         align-items: stretch;
       }
 
-      .console-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 12px;
-        background: rgba($accent, 0.05);
-        border: 1px solid rgba($accent, 0.3);
-        border-radius: 8px;
-        color: $text-primary;
-        text-decoration: none;
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 0.85rem;
-        letter-spacing: 1px;
-        transition: all 0.3s ease;
+      .btn {
         flex: 1 1 0px;
         min-width: 130px;
-        text-align: center;
-        white-space: nowrap;
         min-height: 45px;
-        box-sizing: border-box;
-
-        i {
-          font-size: 1.05rem;
-          margin-right: 10px;
-          color: $accent;
-          transition: transform 0.3s ease;
-        }
-
-        &:hover {
-          background: rgba($accent, 0.15);
-          border-color: $accent;
-          color: $text-primary;
-          transform: translateY(-3px);
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-
-          i {
-            transform: scale(1.15);
-          }
-        }
       }
     }
   }
@@ -1836,35 +1660,8 @@
         align-items: center;
       }
 
-      .action-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 18px;
-        font-size: 0.88rem;
-        font-weight: 500;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: all 0.25s ease;
+      .btn {
         min-height: 44px;
-        box-sizing: border-box;
-        white-space: nowrap;
-        text-align: center;
-
-        span {
-          white-space: nowrap;
-        }
-
-        i {
-          flex-shrink: 0;
-        }
-
-        .external-icon {
-          font-size: 0.72rem;
-          opacity: 0.8;
-          flex-shrink: 0;
-        }
 
         // --- MOBILE BREAKPOINTS (< 600px) ---
 
@@ -1913,40 +1710,6 @@
             width: auto;
             flex: 0 0 auto;
             max-width: none;
-          }
-        }
-
-        &.btn-primary {
-          background: $accent;
-          color: $main;
-          box-shadow: 0 4px 14px rgba($accent, 0.3);
-
-          &:hover {
-            background: color.adjust($accent, $lightness: 8%);
-            box-shadow: 0 6px 20px rgba($accent, 0.45);
-            transform: translateY(-2px);
-          }
-        }
-
-        &.btn-secondary {
-          background: color.adjust($main, $lightness: 4.5%);
-          border: 1px solid color.adjust($line, $lightness: -15%);
-          color: $text-primary;
-
-          i {
-            color: $accent;
-          }
-
-          &:hover {
-            background: color.adjust($accent, $lightness: 8%);
-            box-shadow: 0 6px 20px rgba($accent, 0.45);
-            border-color: color.change($accent, $alpha: 0.4);
-            color: $main;
-            transform: translateY(-2px);
-
-            i {
-              color: $main;
-            }
           }
         }
       }
@@ -2238,38 +2001,6 @@
       margin-bottom: 50px;
     }
 
-    .lab-link-pill {
-      font-size: 0.72rem;
-      color: $accent;
-      background: color.change($accent, $alpha: 0.1);
-      border: 1px solid color.change($accent, $alpha: 0.25);
-      padding: 3px 10px 4px 10px;
-      border-radius: 20px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      margin-bottom: 0;
-      flex-shrink: 0;
-
-      @media only screen and (min-width: 768px) {
-        font-size: 0.8rem;
-        padding: 3px 12px 4px 12px;
-      }
-
-      i {
-        font-size: 0.6rem;
-        margin-top: 2px;
-      }
-
-      &:hover {
-        background: $accent;
-        color: $main;
-      }
-    }
-
     .lab-dispatch-placeholder {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -2507,49 +2238,6 @@
     @media only screen and (min-width: 768px) {
       margin-top: 100px;
       margin-bottom: 50px;
-    }
-
-    .copy-bibtex-btn {
-      background: color.adjust($main, $lightness: 4%);
-      border: 1px solid color.adjust($line, $lightness: -15%);
-      color: $text-primary;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      margin-bottom: 0;
-      flex-shrink: 0;
-
-      @media only screen and (min-width: 768px) {
-        font-size: 0.82rem;
-        padding: 6px 8px;
-        gap: 7px;
-      }
-
-      i {
-        color: $accent;
-      }
-
-      &:hover {
-        background: color.change($accent, $alpha: 0.16);
-        border-color: color.change($accent, $alpha: 0.4);
-        color: color.adjust($text-primary, $lightness: 10%);
-      }
-
-      &.copied {
-        background: rgba(46, 204, 113, 0.2);
-        border-color: rgba(46, 204, 113, 0.5);
-        color: #2ecc71;
-
-        i {
-          color: #2ecc71;
-        }
-      }
     }
 
     .bibtex-container {

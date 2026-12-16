@@ -45,23 +45,23 @@ description: Academic papers and research projects by yours truly.
         <span class="filter-label-text">Filter</span>
       </div>
       <div class="filter-buttons">
-        <button type="button" class="filter-btn active" data-filter="all">
+        <button type="button" class="btn btn-control filter-btn active" data-filter="all">
           <span class="btn-text">All</span>
           <span class="btn-count">{{ all_research.size }}</span>
         </button>
-        <button type="button" class="filter-btn" data-filter="active">
+        <button type="button" class="btn btn-control filter-btn" data-filter="active">
           <span class="btn-text">Active</span>
           <span class="btn-count">{{ active_count }}</span>
         </button>
-        <button type="button" class="filter-btn" data-filter="print">
+        <button type="button" class="btn btn-control filter-btn" data-filter="print">
           <span class="btn-text">Print</span>
           <span class="btn-count">{{ print_count }}</span>
         </button>
-        <button type="button" class="filter-btn" data-filter="preprint">
+        <button type="button" class="btn btn-control filter-btn" data-filter="preprint">
           <span class="btn-text">Preprint</span>
           <span class="btn-count">{{ preprint_count }}</span>
         </button>
-        <button type="button" class="filter-btn" data-filter="other">
+        <button type="button" class="btn btn-control filter-btn" data-filter="other">
           <span class="btn-text">Other</span>
           <span class="btn-count">{{ other_count }}</span>
         </button>
@@ -154,7 +154,7 @@ description: Academic papers and research projects by yours truly.
                   {% if link.class contains 'wip-link' or link.wip or link.url == '#' or link.url == '' or link.url == nil %}
                     {% assign is_wip = true %}
                   {% endif %}
-                  <a href="{{ link.url | default: '#' }}" class="link-pill{% if is_wip %} wip-link tooltip-top{% endif %}" {% if is_wip %}data-tooltip="{{ link.data_tooltip | default: 'System Updating...' }}"{% else %}{% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %} title="{{ link.name }}">
+                  <a href="{{ link.url | default: '#' }}" class="btn btn-secondary btn-sm{% if is_wip %} wip-link tooltip-top{% endif %}" {% if is_wip %}data-tooltip="{{ link.data_tooltip | default: 'System Updating...' }}"{% else %}{% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %} title="{{ link.name }}">
                     {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
                     <span>{{ link.name }}</span>
                   </a>
@@ -162,7 +162,7 @@ description: Academic papers and research projects by yours truly.
               {% endif %}
             </div>
 
-            <a href="{{ item.url }}" class="deep-dive-btn">
+            <a href="{{ item.url }}" class="btn btn-primary btn-sm">
               <span>Explore</span>
               <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
             </a>
@@ -177,7 +177,7 @@ description: Academic papers and research projects by yours truly.
       <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
       <h3>OOPS, this filter is a dud :(</h3>
       <p>Please select another filter or view all research.</p>
-      <button type="button" class="action-btn btn-primary" id="resetFilterBtn">View All Research</button>
+      <button type="button" class="btn btn-primary" id="resetFilterBtn"><span>View All Research</span></button>
     </div>
 
   </div>
@@ -221,11 +221,11 @@ description: Academic papers and research projects by yours truly.
           <span>Interested?</span>
         </h3>
         <div class="console-actions">
-          <a href="/contact" class="console-btn">
+          <a href="/contact" class="btn btn-surface">
             <i class="fa-solid fa-at" aria-hidden="true"></i>
             <span>Hit Me Up</span>
           </a>
-          <a href="/cv" target="_blank" rel="noopener noreferrer" class="console-btn">
+          <a href="/cv" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
             <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
             <span>Access CV</span>
           </a>

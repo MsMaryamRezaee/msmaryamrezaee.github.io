@@ -466,13 +466,8 @@
         @include text-justified-hyphens;
       }
 
-      .action-link {
-        display: flex; 
-        width: 100%;
-        text-align: center; 
+      .btn {
         margin-top: auto;
-        letter-spacing: 1px; 
-        box-sizing: border-box; 
       }
     }
   }

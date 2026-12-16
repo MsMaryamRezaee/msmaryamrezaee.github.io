@@ -97,7 +97,7 @@ description: ""
             {% if link.class contains 'wip-link' or link.wip or link.url == '#' or link.url == '' or link.url == nil %}
               {% assign is_wip = true %}
             {% endif %}
-            <a href="{{ link.url | default: '#' }}" class="action-btn {% if link.type == 'primary' %}btn-primary{% else %}btn-secondary{% endif %}{% if is_wip %} wip-link tooltip-top{% endif %}" {% if is_wip %}data-tooltip="{{ link.data_tooltip | default: 'System Updating...' }}"{% else %}{% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %}>
+            <a href="{{ link.url | default: '#' }}" class="btn {% if link.type == 'primary' %}btn-primary{% else %}btn-secondary{% endif %}{% if is_wip %} wip-link tooltip-top{% endif %}" {% if is_wip %}data-tooltip="{{ link.data_tooltip | default: 'System Updating...' }}"{% else %}{% unless link.url contains '#' %}target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %}>
               {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
               <span>{{ link.name }}</span>
               {% unless link.url contains '#' or is_wip %}<i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>{% endunless %}
@@ -122,8 +122,8 @@ description: ""
           <h3 class="title-text">Lab Notes</h3>
           <span class="title-glow-orb"></span>
         </div>
-        <a href="{{ site.lab_url | default: 'https://lab.maryamrezaee.me' }}" target="_blank" rel="noopener noreferrer" class="lab-link-pill wip-link tooltip-top" data-tooltip="System Updating...">
-          lab.maryamrezaee.me <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        <a href="{{ site.lab_url | default: 'https://lab.maryamrezaee.me' }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs btn-pill wip-link tooltip-top" data-tooltip="System Updating...">
+          <span>lab.maryamrezaee.me</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
         </a>
       </div>
 
@@ -166,7 +166,7 @@ description: ""
             <h3 class="title-text">Citation</h3>
             <span class="title-glow-orb"></span>
           </div>
-          <button type="button" class="copy-bibtex-btn" id="copyBibtexBtn" aria-label="Copy BibTeX Citation">
+          <button type="button" class="btn btn-control btn-xs" id="copyBibtexBtn" aria-label="Copy BibTeX Citation">
             <i class="fa-solid fa-copy" aria-hidden="true"></i>
             <span class="copy-text">Copy BibTeX</span>
           </button>

@@ -900,9 +900,10 @@
     justify-content: flex-end; // Pushes button to the right edge
     margin-top: 10px;
 
-    .glass-btn {
-      flex: 0 0 auto; // Overrides .glass-btn's default 'flex: 1 1 auto' stretching
-      padding: 12px 30px;
+    .btn {
+      flex: 0 0 auto;
+      padding-left: 28px;
+      padding-right: 28px;
     }
   }
 
@@ -1323,6 +1324,10 @@
     gap: 15px;
     margin-top: auto; // Aligns button pairs along card bottom across uneven descriptions
 
+    .btn {
+      flex: 1 1 auto;
+    }
+
     // Symmetrical stacking across laptop viewports
     @media only screen and (min-width: 900px) and (max-width: 1120px) {
       flex-direction: column;
@@ -1333,43 +1338,6 @@
     @media only screen and (max-width: 490px) {
       flex-direction: column;
       align-items: stretch;
-    }
-  }
-
-  .glass-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 10px;
-    background: rgba($accent, 0.05);
-    border: 1px solid rgba($accent, 0.3);
-    border-radius: 8px;
-    color: $text-primary;
-    text-decoration: none;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    flex: 1 1 auto;
-    text-align: center;
-    white-space: nowrap;
-
-    i {
-      font-size: 1.1rem;
-      margin-right: 10px;
-      color: $accent;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover:not(.wip-link) {
-      background: rgba($accent, 0.15);
-      border-color: $accent;
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-
-      i {
-        transform: scale(1.15);
-      }
     }
   }
 

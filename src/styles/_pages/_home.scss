@@ -301,93 +301,6 @@
         width: 72px;
       }
     }
-
-    .signature-cta {
-      position: relative;
-      overflow: hidden;
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 0;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba($accent, 0.12), rgba($accent-secondary, 0.2));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transform: translateZ(0);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 8px 22px rgba(0, 0, 0, 0.35);
-      color: $text-primary;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(0.68rem, 2.5vw, 0.78rem);
-      font-weight: 500;
-      letter-spacing: 1.2px;
-      line-height: 1;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      transition:
-        transform 0.3s cubic-bezier(0.2, 1, 0.3, 1),
-        box-shadow 0.35s ease,
-        color 0.3s ease,
-        background 0.35s ease;
-
-      // Soft diagonal sheen sweeping across on hover
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 60%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-        transform: skewX(-20deg);
-        transition: left 0.55s ease;
-        pointer-events: none;
-      }
-
-      span,
-      i {
-        position: relative;
-        top: 0.5px;
-      }
-
-      i {
-        font-size: 0.85em;
-        color: $accent;
-        transition: transform 0.3s ease, color 0.3s ease;
-      }
-
-      &:hover,
-      &:active {
-        background: linear-gradient(135deg, $accent, color.adjust($accent-secondary, $lightness: 14%));
-        color: $main;
-        transform: translateY(-2px) translateZ(0);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.3),
-          0 8px 26px rgba($accent, 0.36);
-
-        &::before {
-          left: 140%;
-        }
-
-        i {
-          color: $main;
-          transform: translateX(4px);
-        }
-      }
-
-      @media only screen and (min-width: 768px) {
-        padding: 13px 26px;
-        font-size: 0.82rem;
-        letter-spacing: 1.6px;
-        gap: 10px;
-      }
-    }
   }
 
 
@@ -525,16 +438,7 @@
       }
 
       .highlight-footer {
-        margin-top: auto; 
-
-        .action-link {
-          display: flex;
-          width: 100%;
-          text-align: center;
-          margin: 0;
-          box-sizing: border-box;
-          letter-spacing: 1px;
-        }
+        margin-top: auto;
       }
     }
   }
@@ -867,24 +771,13 @@
         width: auto; // Wrap nicely around content on desktop
       }
       
-      .large-button {
+      .btn {
         display: flex;
         width: 100%;
-        box-sizing: border-box;
-        font-size: 1.05rem;
-        padding: 15px 30px;
-        border-width: 2px; 
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 500;
-        
+
         @media only screen and (min-width: 768px) {
           display: inline-flex;
           width: auto;
-        }
-        
-        i {
-          margin-right: 10px;
         }
       }
     }

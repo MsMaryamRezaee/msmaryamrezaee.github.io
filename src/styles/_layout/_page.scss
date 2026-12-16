@@ -24,7 +24,7 @@
     p {
       line-height: 1.7;
     }
-    a {
+    a:not(.btn) {
       color: $accent;
       text-decoration: none;
       &:hover {
