@@ -286,6 +286,80 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) resolve();
+        else reject(new Error('execCommand copy failed'));
+      } catch (err) {
+        document.body.removeChild(textarea);
+        reject(err);
+      }
+    });
+  }
+
+  const contactCopyBtns = document.querySelectorAll('.contact-copy-btn');
+  if (contactCopyBtns.length > 0) {
+    contactCopyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const textToCopy = btn.getAttribute('data-copy');
+        if (!textToCopy) return;
+
+        copyToClipboard(textToCopy).then(() => {
+          if (btn._copyTimer) {
+            clearTimeout(btn._copyTimer);
+          }
+
+          const icon = btn.querySelector('i');
+          const label = btn.querySelector('.copy-label');
+          const origTooltip = btn.dataset.origTooltip || btn.getAttribute('data-tooltip');
+          if (origTooltip && !btn.dataset.origTooltip) {
+            btn.dataset.origTooltip = origTooltip;
+          }
+
+          btn.classList.add('copied');
+          if (icon) {
+            icon.className = 'fa-solid fa-check';
+          }
+          if (label) {
+            label.textContent = 'Copied!';
+          }
+          if (btn.hasAttribute('data-tooltip')) {
+            btn.setAttribute('data-tooltip', 'Copied!');
+          }
+
+          btn._copyTimer = setTimeout(() => {
+            btn.classList.remove('copied');
+            if (icon) {
+              icon.className = 'fa-regular fa-copy';
+            }
+            if (label) {
+              label.textContent = btn.getAttribute('data-copy-label') || textToCopy;
+            }
+            if (btn.dataset.origTooltip) {
+              btn.setAttribute('data-tooltip', btn.dataset.origTooltip);
+            }
+            btn._copyTimer = null;
+          }, 2000);
+        }).catch(err => {
+          console.error('Failed to copy contact value: ', err);
+        });
+      });
+    });
+  }
+
   /* 9. Sticky Navigation Glassmorphism */
   const navHeader = document.querySelector('.nav-header');
   
