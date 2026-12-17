@@ -217,9 +217,15 @@
   .about-bio {
     position: relative;
     z-index: 2; // Renders directly over the particle canvas
+    overflow: hidden;
     padding: 34px 40px 40px;
     height: auto;
     box-sizing: border-box;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(167, 134, 252, 0.13) 0%, transparent 48%),
+      radial-gradient(circle at 0% 100%, rgba(110, 168, 254, 0.08) 0%, transparent 48%),
+      color.change(color.adjust($main, $lightness: 5%), $alpha: 0.18);
+    border: 1px solid rgba($accent, 0.15);
     box-shadow: none !important; // Defers elevation shadow to .bio-wrapper
     transform: translateZ(0) !important;
     backdrop-filter: blur(10px) !important;
