@@ -1,0 +1,17 @@
+<article class="news-item">
+  <div class="news-item-header">
+    <h3 class="news-item-title">
+      <span class="tech-bullet" aria-hidden="true"></span>
+      <span class="news-item-title-text">{{ include.item.title }}</span>
+    </h3>
+    <div class="news-item-meta">
+      {% if include.item.tag and include.item.tag != "" %}
+        <span class="news-item-tag">{{ include.item.tag }}</span>
+      {% endif %}
+      <time class="news-item-date">{{ include.item.date }}</time>
+    </div>
+  </div>
+  {% if include.item.desc and include.item.desc != "" %}
+    <div class="news-item-desc">{{ include.item.desc | markdownify }}</div>
+  {% endif %}
+</article>

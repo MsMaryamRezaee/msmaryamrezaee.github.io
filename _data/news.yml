@@ -1,0 +1,70 @@
+# News & Updates feed for the About page and News Archive modal.
+#
+# How to add a new update:
+#   Add an entry at the TOP of this list (newest first).
+#   The About page automatically displays the top 5 entries, and all entries
+#   appear in the infinite-scroll "See All" archive modal.
+#
+# Schema:
+#   date:  Short month + year label (e.g. "NOV 2026") — year is parsed from the last token
+#   title: Concise headline for the update
+#   tag:   (Optional) Short category pill (e.g. Research, Milestone, Site, Life, Talk)
+#   desc:  (Optional) Markdown description supporting [links](url), **bold**, *italic*, and `code`
+
+- date: "NOV 2026"
+  title: "Published Thesis Template on GitHub"
+  tag: "Project"
+  desc: >-
+    Considering how much I’d suffered due to the lack of a clean, automated
+    Persian thesis template, I published the one I’d developed for my own
+    thesis on [GitHub](https://github.com/msmrexe/latex-thesis-template-sut).
+    Let none follow :)
+
+- date: "NOV 2026"
+  title: "Submitted ESCI to IEEE TNNLS"
+  tag: "Research"
+  desc: >-
+    Submitted our paper on black-box sentence-level LLM attribution (ESCI) to
+    IEEE Transactions on Neural Networks and Learning Systems, and updated the
+    preprint on [arXiv](https://arxiv.org/abs/2608.02879).
+
+- date: "OCT 2026"
+  title: "Revamped Website (v2.0)"
+  tag: "Site"
+  desc: >-
+    Fully upgraded the design and functionality, added the [research](/research)
+    pages, and connected my various hubs. Will need to keep expanding.
+
+- date: "SEP 2026"
+  title: "Attended Sharif University Graduation Ceremony"
+  tag: "Milestone"
+  desc: >-
+    Finally celebrated my M.Sc. graduation on campus (see portrait above).
+    They even brought Salar Aghili to perform—his voice was heavenly.
+
+- date: "SEP 2026"
+  title: "Revamped Personal Blog (v2.0)"
+  tag: "Site"
+
+- date: "AUG 2026"
+  title: "Defended MSc Thesis at Sharif University of Technology"
+  tag: "Milestone"
+  desc: >-
+    Successfully defended my Master’s Thesis on “Interpretability in
+    Generative Models: Investigating the Mechanisms Behind Output Generation in
+    Large Language Models.” Received A+ from my examiners.
+
+- date: "APR 2026"
+  title: "Regained Access to the Internet"
+  tag: "Life"
+  desc: >-
+    After months of no or limited internet access due to the nation-wide
+    blackout, I’m finally back. It feels like living again.
+
+- date: "NOV 2025"
+  title: "Launched Website (v1.0)"
+  tag: "Site"
+  desc: >-
+    Now available at msmaryamrezaee.github.io. Will need to fully upgrade its
+    functionality later down the line, and create spaces for my interactive CV
+    and various ecosystems.

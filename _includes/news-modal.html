@@ -1,0 +1,65 @@
+<div class="news-modal" id="newsArchiveModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle" aria-hidden="true" hidden>
+  <div class="news-modal-backdrop" data-news-modal-close></div>
+
+  <div class="news-modal-dialog" role="document">
+    <header class="news-modal-header">
+      <div class="news-modal-header-top">
+        <div class="news-modal-title-group">
+          <span class="title-glow-orb" aria-hidden="true"></span>
+          <h2 id="newsModalTitle" class="news-modal-title">News Archive</h2>
+          <span class="news-modal-counter" id="newsModalCounter" aria-live="polite"></span>
+        </div>
+
+        <button type="button" class="news-modal-close" id="closeNewsModalBtn" aria-label="Close news archive">
+          <span class="news-modal-esc" aria-hidden="true">ESC</span>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="news-modal-controls">
+        <div class="news-year-filters" id="newsYearFilters" role="tablist" aria-label="Filter news by year"></div>
+
+        <div class="news-search-box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="newsSearchInput"
+            class="news-search-input"
+            placeholder="Search updates..."
+            autocomplete="off"
+            aria-label="Search news archive"
+          >
+          <button type="button" id="newsSearchClear" class="news-search-clear" aria-label="Clear search" hidden>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="news-modal-body-wrap" id="newsModalBodyWrap">
+      <div class="news-modal-body" id="newsModalBody" tabindex="0">
+        <div class="news-modal-list" id="newsModalList"></div>
+
+        <div class="news-scroll-sentinel" id="newsScrollSentinel" aria-live="polite">
+          <span class="news-loader-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="news-loader-label">Loading archive...</span>
+        </div>
+
+        <div class="news-end-marker" id="newsEndMarker" hidden></div>
+
+        <div class="news-modal-empty" id="newsModalEmpty" hidden>
+          <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+          <p id="newsModalEmptyText">No matching updates found.</p>
+          <button type="button" class="btn btn-control btn-sm" id="newsModalResetBtn">Reset Filters</button>
+        </div>
+      </div>
+
+      <button type="button" class="news-back-to-top" id="newsBackToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        <span>Top</span>
+      </button>
+    </div>
+  </div>
+</div>

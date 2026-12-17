@@ -1,0 +1,23 @@
+---
+layout: null
+---
+[
+{%- assign news_entries = site.data.news -%}
+{%- if news_entries and news_entries.size > 0 -%}
+{%- for item in news_entries -%}
+  {%- assign date_str = item.date | default: "" | strip -%}
+  {%- assign year_str = date_str | split: " " | last -%}
+  {%- assign desc_html = "" -%}
+  {%- if item.desc and item.desc != "" -%}
+    {%- assign desc_html = item.desc | markdownify | strip -%}
+  {%- endif -%}
+  {
+    "date": {{ date_str | jsonify }},
+    "year": {{ year_str | jsonify }},
+    "title": {{ item.title | default: "" | strip | jsonify }},
+    "tag": {{ item.tag | default: "" | strip | jsonify }},
+    "descHtml": {{ desc_html | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- endif -%}
+]

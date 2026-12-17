@@ -154,137 +154,80 @@ description: Me, I guess.
   </div>
 
   <!-- NEWS -->
-  <div class="about-news-section js-reveal">
-    
-    <!-- Infinite Left Title Bar -->
+  {% assign all_news = site.data.news %}
+  {% assign latest_news = all_news | slice: 0, 5 %}
+  {% assign total_news = all_news.size | default: 0 %}
+  {% assign visible_news = latest_news.size | default: 0 %}
+  {% assign remaining_news = total_news | minus: visible_news %}
+  <section class="about-news-section js-reveal" aria-labelledby="aboutNewsHeading">
+
+    <!-- Infinite-Left Curved Title Bar & Count -->
     <div class="news-header-bar">
       <div class="news-title-wrapper">
-        <h2>NEWS</h2>
-        <span class="title-glow-orb"></span>
+        <h2 id="aboutNewsHeading">News</h2>
+        <span class="title-glow-orb" aria-hidden="true"></span>
       </div>
+      {% if total_news > 0 %}
+        <div class="news-header-meta" aria-label="Showing latest {{ visible_news }} of {{ total_news }} updates">
+          <span class="meta-label">Latest</span>
+          <span class="meta-count">{% if visible_news < 10 %}0{% endif %}{{ visible_news }}</span>
+          <span class="meta-sep">/</span>
+          <span class="meta-total">{% if total_news < 10 %}0{% endif %}{{ total_news }}</span>
+        </div>
+      {% endif %}
     </div>
 
-    <!-- News Feed -->
+    <!-- Curated Top 5 Feed -->
     <div class="news-feed">
-
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Submitted ESCI to IEEE TNNLS
-          </h3>
-          <div class="news-item-date">NOV 2026</div>
-        </div>
-        <p class="news-item-desc">
-          Submitted our paper on black-box sentence-level LLM attribution (ESCI) to IEEE Transactions on Neural Networks and Learning Systems, and updated the preprint on <a href="https://arxiv.org/abs/2608.02879" target="_blank" rel="noopener noreferrer">arXiv</a>.
-        </p>
-      </div>
-
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Revamped Website (v2.0)
-          </h3>
-          <div class="news-item-date">OCT 2026</div>
-        </div>
-        <p class="news-item-desc">
-          Fully upgraded the design and functionality, added the <a href="/research" target="_blank" rel="noopener noreferrer">research</a> pages, and connected my various hubs. Will need to keep expanding.
-        </p>
-      </div>
-
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Attended Sharif University Graduation Ceremony
-          </h3>
-          <div class="news-item-date">SEP 2026</div>
-        </div>
-        <p class="news-item-desc">
-          Finally celebrated my M.Sc. graduation on campus (as seen in the portrait above!). They even brought Salar Aghili to perform—his voice was heavenly.
-        </p>
-      </div>
-
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Revamped Personal Blog (v2.0)
-          </h3>
-          <div class="news-item-date">SEP 2026</div>
-        </div>
-      </div>
-      
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Defended MSc Thesis at Sharif University of Technology
-          </h3>
-          <div class="news-item-date">AUG 2026</div>
-        </div>
-        <p class="news-item-desc">
-          Successfully defended my Master’s Thesis on “Interpretability in Generative Models: Investigating the Mechanisms Behind Output Generation in Large Language Models.” Received A+ from my examiners.
-        </p>
-      </div>
-
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Regained Access to the Internet
-          </h3>
-          <div class="news-item-date">APR 2026</div>
-        </div>
-        <p class="news-item-desc">
-          After months of no or limited internet access due to the nation-wide blackout, I’m finally back.  It feels like living again.
-        </p>
-      </div>
-
-      <!-- Item -->
-      <div class="news-item">
-        <div class="news-item-header">
-          <h3 class="news-item-title">
-            <span class="tech-bullet"></span>
-            Launched Website (v1.0)
-          </h3>
-          <div class="news-item-date">NOV 2025</div>
-        </div>
-        <p class="news-item-desc">
-          Now available at msmaryamrezaee.github.io. Will need to fully upgrade its functionality later down the line, and create spaces for my interactive CV and various ecosystems.
-        </p>
-      </div>
-
+      {% if visible_news > 0 %}
+        {% for item in latest_news %}
+          {% include news-item.html item=item %}
+        {% endfor %}
+      {% else %}
+        <div class="news-empty-inline">No updates posted yet.</div>
+      {% endif %}
     </div>
 
-    <!-- Action Button -->
-    <div class="news-action">
-      <a aria-label="See All News" href="/news" class="btn btn-surface wip-link tooltip-top" data-tooltip="System Updating...">
-        <i class="fa-solid fa-satellite-dish"></i> <span>See All</span>
-      </a>
-    </div>
+    <!-- Footer / Archive Trigger -->
+    {% if total_news > 0 %}
+      <div class="news-action">
+        <span class="news-archive-hint">
+          {% if remaining_news > 0 %}
+            +{{ remaining_news }} older {% if remaining_news == 1 %}update{% else %}updates{% endif %} in archive
+          {% else %}
+            Full feed synced
+          {% endif %}
+        </span>
+        <button
+          type="button"
+          class="btn btn-surface btn-sm btn-pill news-see-all-btn"
+          id="openNewsModalBtn"
+          aria-haspopup="dialog"
+          aria-controls="newsArchiveModal"
+          data-news-src="{{ '/assets/data/news.json' | relative_url }}"
+        >
+          <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+          <span>See All</span>
+          <span class="news-btn-count">{{ total_news }}</span>
+          <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    {% endif %}
 
-  </div>
+  </section>
 
   <!-- EDUCATION TIMELINE -->
-  <div class="about-education-section js-reveal">
+  <!-- <div class="about-education-section js-reveal">
 
-    <div class="education-timeline">
+    <div class="education-timeline"> -->
       <!-- Segment 1: Unified Top Curve, Spine Line, Start Node & Title -->
-      <div class="edu-circuit-spine">
+      <!-- <div class="edu-circuit-spine">
         <span class="circuit-node"></span>
         <h2 class="education-title">Education</h2>
-      </div>
+      </div> -->
 
       <!-- Item 1: MSc -->
-      <div class="timeline-item">
+      <!-- <div class="timeline-item">
         <div class="timeline-indicator">
           <span class="pulse-dot"></span>
         </div>
@@ -300,10 +243,10 @@ description: Me, I guess.
             <div class="timeline-institution">Sharif University of Technology</div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <!-- Item 2: BSc -->
-      <div class="timeline-item">
+      <!-- <div class="timeline-item">
         <div class="timeline-indicator">
           <span class="pulse-dot"></span>
         </div>
@@ -319,10 +262,10 @@ description: Me, I guess.
             <div class="timeline-institution">University of Isfahan</div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <!-- Item 3: High School -->
-      <div class="timeline-item">
+      <!-- <div class="timeline-item">
         <div class="timeline-indicator">
           <span class="pulse-dot"></span>
         </div>
@@ -338,15 +281,15 @@ description: Me, I guess.
             <div class="timeline-institution">NODET (National Organization for Development of Exceptional Talents) — Jr. & Sr. H.S.</div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <!-- Segment 2: Bottom Curve & Terminal Node -->
-      <div class="edu-circuit-bottom">
+      <!-- <div class="edu-circuit-bottom">
         <span class="circuit-node"></span>
       </div>
     </div>
 
-  </div>
+  </div> -->
 
 </div>
 
@@ -386,3 +329,5 @@ description: Me, I guess.
     </div>
   </div>
 </section>
+
+{% include news-modal.html %}
