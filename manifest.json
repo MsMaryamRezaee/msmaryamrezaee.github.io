@@ -1,3 +1,5 @@
+---
+---
 {
   "name": "Maryam Rezaee | AI Researcher",
   "short_name": "Maryam Rezaee",
@@ -15,6 +17,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#121221",
-  "background_color": "#121221"
+  "theme_color": "{{ site.theme_color }}",
+  "background_color": "{{ site.theme_color }}"
 }

@@ -328,7 +328,7 @@
       function createPill(label, value, isActive) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'news-year-pill' + (isActive ? ' is-active' : '');
+        btn.className = 'btn btn-control btn-xs btn-pill btn-mono news-year-pill' + (isActive ? ' is-active' : '');
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         btn.setAttribute('data-year', value);

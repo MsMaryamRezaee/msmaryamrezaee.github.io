@@ -39,7 +39,7 @@
     background: rgba($main, 0.85); // Uses your dark background color but makes it translucent
     backdrop-filter: blur(12px); // The magical frosted glass blur
     -webkit-backdrop-filter: blur(12px); // Safari support
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); // Adds depth so it visually floats over the page
+    box-shadow: 0 10px 30px rgba($black, 0.4); // Adds depth so it visually floats over the page
   }
 }
 
@@ -170,7 +170,7 @@
       width: max-content;
       max-width: 200px;
       min-width: 60px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba($black, 0.5);
       opacity: 0;
       visibility: hidden;
       transform: translateY(10px);

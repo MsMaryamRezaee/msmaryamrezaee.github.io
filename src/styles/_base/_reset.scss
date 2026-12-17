@@ -1,6 +1,28 @@
 @use '../_config/variables' as *;
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
+:root {
+  --color-main: #{$main};
+  --color-surface-dark: #{$surface-dark};
+  --color-surface-elevated: #{$surface-elevated};
+  --color-surface-elevated-rgb: #{rgb-channels($surface-elevated)};
+  --color-black: #{$black};
+  --color-black-rgb: #{rgb-channels($black)};
+  --color-white: #{$white};
+  --color-white-rgb: #{rgb-channels($white)};
+  --color-text-primary: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-particle: #{$particle};
+  --color-accent: #{$accent};
+  --color-accent-rgb: #{rgb-channels($accent)};
+  --color-accent-light: #{$accent-light};
+  --color-accent-dark: #{$accent-dark};
+  --color-accent-cool: #{$accent-cool};
+  --color-accent-cool-rgb: #{rgb-channels($accent-cool)};
+  --color-line: #{$line};
+  --color-success: #{$success};
+}
+
 /* Remove default mobile tap blue highlight globally */
 * {
   -webkit-tap-highlight-color: transparent;
@@ -62,11 +84,11 @@ sup, sub {
  */
 
 ::selection {
-  background-color: $accent-secondary;
-  color: #ffffff;
+  background-color: $accent-dark;
+  color: $white;
 }
 
 ::-moz-selection {
-  background-color: $accent-secondary;
-  color: #ffffff;
+  background-color: $accent-dark;
+  color: $white;
 }

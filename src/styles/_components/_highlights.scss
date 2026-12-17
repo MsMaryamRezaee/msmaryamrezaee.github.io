@@ -5,7 +5,7 @@
  * =========================================
  * Homepage Highlights Shelves & Cards
  * =========================================
- * Flat cyber-academic aesthetic matching $main (#0B0B14)
+ * Flat cyber-academic aesthetic matching $main
  * with zero backdrop-filter blur.
  */
 
@@ -256,7 +256,7 @@
     border-left: 3px solid rgba($accent, 0.45);
     padding: 18px 18px 16px 18px;
     gap: 11px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 6px 20px rgba($black, 0.24);
 
     @media only screen and (min-width: 768px) {
       padding: 20px 22px 18px 22px;
@@ -268,7 +268,7 @@
         transform: translateY(-3px);
         border-color: color.adjust($line, $lightness: -4%);
         border-left-color: $accent;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+        box-shadow: 0 10px 26px rgba($black, 0.36);
       }
     }
 
@@ -372,13 +372,13 @@
     background-color: color.adjust($main, $lightness: 1.8%);
     border: 1px solid color.adjust($line, $lightness: -20%);
     overflow: visible; // Keep [data-tooltip] unclipped on footer action
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 6px 20px rgba($black, 0.24);
 
     @media (hover: hover) {
       &:hover {
         transform: translateY(-3px);
         border-color: rgba($accent, 0.5);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+        box-shadow: 0 10px 26px rgba($black, 0.36);
       }
     }
 
@@ -457,7 +457,7 @@
       font-size: 0.67rem;
       line-height: 1.25;
       color: $text-primary;
-      background: rgba($accent-secondary, 0.24);
+      background: rgba($accent-dark, 0.24);
       border: 1px solid rgba($accent, 0.24);
       border-radius: 999px;
       padding: 2px 8px;

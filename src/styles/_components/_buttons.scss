@@ -6,15 +6,21 @@
  * Modular Button System
  * =========================================
  * Variants:
- *   .btn-signature  - Flagship pill CTA with diagonal sheen
  *   .btn-primary    - Luminous solid accent CTA
  *   .btn-secondary  - Dark panel inverting to solid accent on hover
  *   .btn-surface    - Elevated cyber-tinted surface button
  *   .btn-control    - Tactile utility, filter toggle, and copy control
+ *   .btn-outline    - Monochrome bordered button inverting on hover
+ *   .btn-ghost      - Subtle light-bordered button inverting to accent
+ *   .btn-bracket    - Monospace viewfinder-bracket button with shimmer sweep
  *
- * Modifiers:
+ * Modifiers & Utilities:
+ *   .btn-sheen      - Diagonal specular sheen & flagship elevation
  *   .btn-blur       - Frosted-glass backdrop-filter for particle backgrounds
+ *   .btn-upper      - Uppercase tracked display typography
+ *   .btn-mono       - Monospace typography
  *   .btn-xs / .btn-sm / .btn-lg
+ *   .btn-icon       - Circular icon-only button (supports xs / sm / default / lg)
  *   .btn-pill       - Full capsule border radius
  *   .btn-block      - Full-width flex block
  */
@@ -35,7 +41,7 @@
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, $opacity),
+        rgba($white, $opacity),
         transparent
       );
       transform: skewX(-20deg);
@@ -144,67 +150,12 @@
   }
 }
 
-/* --- 1. Flagship Pill CTA --- */
-.btn-signature {
-  @include btn-sheen(0.28);
-  border-radius: 999px;
-  padding: 13px 26px;
-  gap: 10px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  background-color: color.mix($accent-secondary, $main, 26%);
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 68%);
-  border: 1px solid rgba($accent, 0.26);
-  color: $text-primary;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 8px 22px rgba(0, 0, 0, 0.35);
-
-  i {
-    color: $accent;
-  }
-
-  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
-  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
-    background-color: $accent;
-    border-color: rgba(255, 255, 255, 0.25);
-    color: $main;
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 8px 26px rgba($accent, 0.38);
-
-    i {
-      color: $main;
-
-      &:not(.fa-angle-right):not(.fa-arrow-right):not(.fa-arrow-right-long):not(.fa-angle-left):not(.fa-arrow-left):not(.fa-arrow-left-long):not(.external-icon):not(.fa-arrow-up-right-from-square) {
-        transform: scale(1.08);
-      }
-    }
-  }
-
-  &.btn-blur {
-    background-color: rgba($accent-secondary, 0.24);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transform: translateZ(0);
-
-    &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
-    &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
-      background-color: $accent;
-      transform: translateY(-2px) translateZ(0);
-    }
-  }
-}
-
-/* --- 2. Luminous Solid Accent --- */
+/* --- 1. Luminous Solid Accent --- */
 .btn-primary {
   @include btn-sheen(0.22);
   background-color: $accent;
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 65%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-image: linear-gradient(135deg, rgba($white, 0.14), transparent 65%);
+  border: 1px solid rgba($white, 0.12);
   color: $main;
   box-shadow: 0 3px 14px rgba($accent, 0.28);
 
@@ -215,7 +166,7 @@
   &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
   &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
     background-color: color.adjust($accent, $lightness: 8%);
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba($white, 0.22);
     color: $main;
     transform: translateY(-2px);
     box-shadow: 0 6px 22px rgba($accent, 0.45);
@@ -223,7 +174,7 @@
 
   &.btn-blur {
     background-color: rgba($accent, 0.82);
-    border-color: rgba(255, 255, 255, 0.24);
+    border-color: rgba($white, 0.24);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transform: translateZ(0);
@@ -236,7 +187,7 @@
   }
 }
 
-/* --- 3. Dark Panel -> Solid Accent Invert --- */
+/* --- 2. Dark Panel -> Solid Accent Invert --- */
 .btn-secondary {
   background-color: color.change($accent, $alpha: 0.08);
   border: 1px solid color.adjust($line, $lightness: -12%);
@@ -274,7 +225,7 @@
   }
 }
 
-/* --- 4. Elevated Cyber-Tint Surface --- */
+/* --- 3. Elevated Cyber-Tint Surface --- */
 .btn-surface {
   background-color: rgba($accent, 0.05);
   border: 1px solid rgba($accent, 0.3);
@@ -293,11 +244,22 @@
     color: $text-primary;
     transform: translateY(-2px);
     box-shadow:
-      0 6px 18px rgba(0, 0, 0, 0.26),
+      0 6px 18px rgba($black, 0.26),
       0 0 14px rgba($accent, 0.16);
 
     i:not(.fa-angle-right):not(.fa-arrow-right):not(.fa-arrow-right-long):not(.fa-angle-left):not(.fa-arrow-left):not(.fa-arrow-left-long):not(.external-icon):not(.fa-arrow-up-right-from-square) {
       transform: scale(1.14);
+    }
+  }
+
+  &.copied,
+  &.is-success {
+    background-color: rgba($success, 0.16);
+    border-color: rgba($success, 0.55);
+    color: $success;
+
+    i {
+      color: $success;
     }
   }
 
@@ -315,7 +277,7 @@
   }
 }
 
-/* --- 5. Tactile Utility & Toggle Control --- */
+/* --- 4. Tactile Utility & Toggle Control --- */
 .btn-control {
   background-color: color.change($accent, $alpha: 0.07);
   border: 1px solid color.adjust($line, $lightness: -15%);
@@ -362,12 +324,12 @@
 
   &.copied,
   &.is-success {
-    background-color: rgba(46, 204, 113, 0.18);
-    border-color: rgba(46, 204, 113, 0.55);
-    color: #2ecc71;
+    background-color: rgba($success, 0.18);
+    border-color: rgba($success, 0.55);
+    color: $success;
 
     i {
-      color: #2ecc71;
+      color: $success;
     }
   }
 
@@ -382,6 +344,212 @@
       transform: translateY(-1px) translateZ(0);
     }
   }
+}
+
+/* --- 5. Monochrome Outline --- */
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid $text-primary;
+  color: $text-primary;
+
+  i {
+    color: inherit;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    color: $main;
+    background-color: $text-primary;
+    border-color: $text-primary;
+  }
+}
+
+/* --- 6. Subtle Light-Bordered Ghost --- */
+.btn-ghost {
+  background-color: transparent;
+  border: 1px solid rgba($text-primary, 0.2);
+  color: $text-primary;
+
+  i {
+    color: inherit;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    color: $main;
+    background-color: $accent;
+    border-color: $accent;
+    transform: translateY(-3px);
+  }
+}
+
+/* --- 7. Viewfinder-Bracket Monospace --- */
+.btn-bracket {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: none;
+  color: rgba($text-primary, 0.72);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: transparent;
+  transition:
+    color 0.3s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+
+  @media only screen and (min-width: $cut) {
+    font-size: 0.76rem;
+    padding: 5px 12px;
+  }
+
+  // Viewfinder corner reticles (guarded against [data-tooltip] / .wip-link)
+  &:not([data-tooltip]):not(.wip-link) {
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border: 1.5px solid $accent;
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        transform 0.38s cubic-bezier(0.2, 1, 0.3, 1),
+        opacity 0.3s ease,
+        width 0.38s cubic-bezier(0.2, 1, 0.3, 1),
+        height 0.38s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    &::before {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+      border-top-left-radius: 3px;
+      transform: translate(-5px, -4px);
+    }
+
+    &::after {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+      border-bottom-right-radius: 3px;
+      transform: translate(5px, 4px);
+    }
+  }
+
+  .btn-shimmer {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba($accent, 0.28),
+        rgba($white, 0.22),
+        transparent
+      );
+      transform: skewX(-22deg);
+      transition: left 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+  }
+
+  .btn-label {
+    position: relative;
+    z-index: 1;
+    margin-right: -0.22em;
+    transition: text-shadow 0.35s ease;
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:focus-visible:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled),
+  &.is-touched:not(.wip-link):not(:disabled):not(.is-disabled) {
+    color: $white;
+    background: rgba($accent, 0.08);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:
+      0 0 22px rgba($accent, 0.16),
+      inset 0 0 12px rgba($accent, 0.06);
+    transform: translateY(-1px);
+    outline: none;
+
+    &:not([data-tooltip]):not(.wip-link)::before,
+    &:not([data-tooltip]):not(.wip-link)::after {
+      opacity: 1;
+      transform: translate(0, 0);
+      width: 10px;
+      height: 10px;
+      filter: drop-shadow(0 0 6px rgba($accent, 0.8));
+    }
+
+    .btn-shimmer::before {
+      left: 135%;
+    }
+
+    .btn-label {
+      text-shadow: 0 0 14px rgba($accent, 0.55);
+    }
+  }
+}
+
+/* --- Design & Typography Utilities --- */
+.btn-sheen {
+  @include btn-sheen(0.28);
+  padding: 13px 26px;
+  gap: 10px;
+  font-size: 0.84rem;
+  background-image: linear-gradient(135deg, rgba($white, 0.12), transparent 68%);
+  box-shadow:
+    inset 0 1px 0 rgba($white, 0.14),
+    0 8px 22px rgba($black, 0.35);
+
+  &.btn-secondary {
+    background-color: color.mix($accent-dark, $main, 26%);
+    border-color: rgba($accent, 0.26);
+
+    &.btn-blur {
+      background-color: rgba($accent-dark, 0.24);
+    }
+  }
+
+  &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
+  &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+    border-color: rgba($white, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba($white, 0.3),
+      0 8px 26px rgba($accent, 0.38);
+
+    i:not(.fa-angle-right):not(.fa-arrow-right):not(.fa-arrow-right-long):not(.fa-angle-left):not(.fa-arrow-left):not(.fa-arrow-left-long):not(.external-icon):not(.fa-arrow-up-right-from-square) {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.btn-upper {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.btn-mono {
+  font-family: 'IBM Plex Mono', monospace;
 }
 
 /* --- Size, Shape & Layout Modifiers --- */
@@ -434,6 +602,69 @@
   font-size: 0.94rem;
   gap: 10px;
   letter-spacing: 1.5px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  i {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    font-style: normal;
+    line-height: 1;
+
+    &[class*="si-"] {
+      font-family: "Simple Icons";
+    }
+  }
+
+  &.btn-xs {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 50%;
+
+    i {
+      font-size: 0.72rem;
+    }
+  }
+
+  &.btn-sm {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+
+    i {
+      font-size: 15px;
+    }
+  }
+
+  &.btn-lg {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+
+    i {
+      font-size: 20px;
+    }
+
+    @media only screen and (min-width: $cut) {
+      width: 52px;
+      height: 52px;
+
+      i {
+        font-size: 28px;
+      }
+    }
+  }
 }
 
 .btn-pill {

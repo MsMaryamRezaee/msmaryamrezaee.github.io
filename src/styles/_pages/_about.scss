@@ -25,8 +25,8 @@
     background: color.change(color.adjust($main, $lightness: 5%), $alpha: 0.15);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba($white, 0.05);
+    box-shadow: 0 15px 35px rgba($black, 0.2);
     border-radius: 0 12px 12px 12px;
     transform: translateZ(0);
   }
@@ -186,7 +186,7 @@
   .bio-wrapper {
     position: relative;
     border-radius: 0 12px 12px 12px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 15px 35px rgba($black, 0.2);
     z-index: 1;
     width: 100%;
   }
@@ -222,8 +222,8 @@
     height: auto;
     box-sizing: border-box;
     background:
-      radial-gradient(circle at 100% 0%, rgba(167, 134, 252, 0.13) 0%, transparent 48%),
-      radial-gradient(circle at 0% 100%, rgba(110, 168, 254, 0.08) 0%, transparent 48%),
+      radial-gradient(circle at 100% 0%, rgba($accent, 0.13) 0%, transparent 48%),
+      radial-gradient(circle at 0% 100%, rgba($accent-cool, 0.08) 0%, transparent 48%),
       color.change(color.adjust($main, $lightness: 5%), $alpha: 0.18);
     border: 1px solid rgba($accent, 0.15);
     box-shadow: none !important; // Defers elevation shadow to .bio-wrapper
@@ -257,7 +257,7 @@
       }
 
       .text-accent {
-        color: color.adjust($accent-secondary, $lightness: 25%);
+        color: color.adjust($accent-dark, $lightness: 25%);
         font-weight: 600;
       }
     }
@@ -345,7 +345,7 @@
       border-radius: 8px;
       filter: grayscale(30%) contrast(1.1);
       transition: filter 0.5s ease;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 5px 20px rgba($black, 0.4);
       position: relative;
       z-index: 1;
     }
@@ -363,7 +363,7 @@
       &::before, &::after {
         content: '';
         position: absolute;
-        background: #fff;
+        background: $white;
         box-shadow: 0 0 6px $accent, 0 0 12px $accent;
         border-radius: 2px;
         opacity: 0;
@@ -394,7 +394,7 @@
           content: '';
           position: absolute;
           inset: 0;
-          background: #fff;
+          background: $white;
           clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
           z-index: 2;
         }
@@ -518,7 +518,7 @@
         border-color: $accent;
         box-shadow:
           0 0 0 2px rgba($accent, 0.45),
-          0 14px 34px rgba(0, 0, 0, 0.5);
+          0 14px 34px rgba($black, 0.5);
       }
 
       .deck-card-inner {
@@ -528,7 +528,7 @@
         border-radius: 10px;
         overflow: hidden;
         border: 1px solid rgba($text-primary, 0.14);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 14px 34px rgba($black, 0.5);
         background-color: $main;
         transition:
           border-color 0.35s ease,
@@ -618,7 +618,7 @@
           .deck-card-inner {
             border-color: rgba($accent, 0.45);
             box-shadow:
-              0 18px 40px rgba(0, 0, 0, 0.55),
+              0 18px 40px rgba($black, 0.55),
               0 0 20px rgba($accent, 0.12);
           }
 
@@ -639,7 +639,7 @@
 
         .deck-card-inner {
           border-color: rgba($accent, 0.22);
-          box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+          box-shadow: 0 10px 26px rgba($black, 0.45);
 
           img {
             filter: saturate(0.55) brightness(0.62) contrast(1.05);
@@ -723,7 +723,7 @@
     font-family: 'Space Grotesk', sans-serif;
     font-size: 0.78rem;
     letter-spacing: 1px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    box-shadow: 0 6px 18px rgba($black, 0.38);
     transition:
       background-color 0.3s ease,
       border-color 0.3s ease,
@@ -748,7 +748,7 @@
       background: color.change(color.adjust($main, $lightness: 6%), $alpha: 0.8);
       padding: 6px 13px;
       box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.42),
+        0 6px 20px rgba($black, 0.42),
         0 0 12px rgba($accent, 0.22);
       outline: none;
 
@@ -953,7 +953,7 @@
 
   .profile-index-card {
     --card-accent: #{$accent};
-    --card-accent-rgb: 167, 134, 252;
+    --card-accent-rgb: #{rgb-channels($accent)};
 
     position: relative;
     display: flex;
@@ -966,7 +966,7 @@
     overflow: hidden;
     background: linear-gradient(145deg, color.adjust($main, $lightness: 4%), color.adjust($main, $lightness: 1.8%));
     border: 1px solid rgba($accent, 0.16);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 20px rgba($black, 0.3);
     transition:
       transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.3s ease,
@@ -980,23 +980,23 @@
     }
 
     &.profile-card--github {
-      --card-accent: #a786fc;
-      --card-accent-rgb: 167, 134, 252;
+      --card-accent: #{$brand-github};
+      --card-accent-rgb: #{rgb-channels($brand-github)};
     }
 
     &.profile-card--orcid {
-      --card-accent: #9fd468;
-      --card-accent-rgb: 159, 212, 104;
+      --card-accent: #{$brand-orcid};
+      --card-accent-rgb: #{rgb-channels($brand-orcid)};
     }
 
     &.profile-card--scholar {
-      --card-accent: #6ea8fe;
-      --card-accent-rgb: 110, 168, 254;
+      --card-accent: #{$brand-scholar};
+      --card-accent-rgb: #{rgb-channels($brand-scholar)};
     }
 
     &.profile-card--arxiv {
-      --card-accent: #e86f7c;
-      --card-accent-rgb: 232, 111, 124;
+      --card-accent: #{$brand-arxiv};
+      --card-accent-rgb: #{rgb-channels($brand-arxiv)};
     }
 
     // Top laser-trace accent bar
@@ -1128,7 +1128,7 @@
       border-color: rgba(var(--card-accent-rgb), 0.52);
       background: linear-gradient(145deg, color.adjust($main, $lightness: 5.5%), color.adjust($main, $lightness: 2.2%));
       box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.42),
+        0 12px 26px rgba($black, 0.42),
         0 0 18px rgba(var(--card-accent-rgb), 0.14);
       outline: none;
 
@@ -1155,7 +1155,7 @@
       }
 
       .profile-card-title {
-        color: #ffffff;
+        color: $white;
       }
 
       .profile-card-id {
@@ -1322,7 +1322,7 @@
         background: color.change(color.adjust($main, $lightness: 6%), $alpha: 0.25);
         border-color: rgba($accent, 0.35);
         border-left-color: $accent;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 10px 30px rgba($black, 0.25);
       }
 
       .pulse-dot {
@@ -1383,7 +1383,7 @@
     gap: 25px;
     padding: 10px 30px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba($white, 0.05);
     border-left: 4px solid rgba($accent, 0.25);
     transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
 
@@ -1466,7 +1466,7 @@
 
     .timeline-institution {
       font-size: 0.85rem;
-      color: color.adjust($accent-secondary, $lightness: 20%);
+      color: color.adjust($accent-dark, $lightness: 20%);
       font-weight: 500;
       margin-bottom: 12px;
 
@@ -1512,12 +1512,12 @@
     overflow: visible;
     padding: 40px 0;
     background:
-      radial-gradient(ellipse 45% 90% at 15% 0%, rgba(167, 134, 252, 0.11), transparent 70%),
-      radial-gradient(ellipse 45% 90% at 85% 100%, rgba(110, 168, 254, 0.09), transparent 70%),
+      radial-gradient(ellipse 45% 90% at 15% 0%, rgba($accent, 0.11), transparent 70%),
+      radial-gradient(ellipse 45% 90% at 85% 100%, rgba($accent-cool, 0.09), transparent 70%),
       linear-gradient(180deg, color.adjust($main, $lightness: 3.2%) 0%, color.adjust($main, $lightness: 1.6%) 100%);
     border-top: 1px solid rgba($accent, 0.22);
     border-bottom: 1px solid rgba($accent, 0.14);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 18px 40px rgba($black, 0.32);
 
     @media only screen and (min-width: 900px) {
       padding: 52px 0;
@@ -1531,7 +1531,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent 5%, rgba($accent, 0.7) 35%, rgba(#6ea8fe, 0.65) 65%, transparent 95%);
+      background: linear-gradient(90deg, transparent 5%, rgba($accent, 0.7) 35%, rgba($accent-cool, 0.65) 65%, transparent 95%);
       pointer-events: none;
     }
   }
@@ -1578,8 +1578,8 @@
     }
 
     &.cta-block--thoughts h3 .cta-node {
-      background: #6ea8fe;
-      box-shadow: 0 0 10px rgba(110, 168, 254, 0.8);
+      background: $accent-cool;
+      box-shadow: 0 0 10px rgba($accent-cool, 0.8);
     }
 
     p {

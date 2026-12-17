@@ -1,11 +1,38 @@
-// Site colors
+@use "sass:color";
+
+// Helper to extract comma-separated RGB channels for CSS custom properties
+@function rgb-channels($c) {
+  @return #{color.channel($c, "red", $space: rgb)}, #{color.channel($c, "green", $space: rgb)}, #{color.channel($c, "blue", $space: rgb)};
+}
+
+// Core Neutrals & Surfaces
 $main: #0B0B14;             // Dark blueish violet
+$backdrop: #05050c;         // Deep modal backdrop
+$surface-dark: #0d0d18;     // Elevated dark modal/panel surface
+$surface-elevated: #121222; // Elevated floating control surface
+$black: #000000;
+$white: #ffffff;
+
+// Typography & Particles
 $text-primary: #DCDCDC;     // Light grey for primary text
 $text-secondary: #AAAAAA;   // Slightly darker grey for secondary text
+$particle: #EAEAEA;         // Particle canvas & hairline accent
+
+// Brand & Accents
 $accent: #a786fc;           // A lighter violet for links and accents
-$accent-secondary: #4c45a2; // A slightly darker violet for secondary accents
+$accent-light: #c4b5fd;     // Soft highlight violet for active scrollbar thumbs
+$accent-dark: #4c45a2;      // Deep indigo-violet for dark accent fills, selections, and gradient depth
+$accent-cool: #6ea8fe;      // Cool sky-blue ambient highlight
 $line: #4d4078;             // A darker version of accent for lines and circuits
-$love: red;                 // Color for the heart in the footer
+
+// Semantic States
+$success: #2ecc71;          // Copy / confirmation state
+
+// External Platform Accents
+$brand-github: $accent;
+$brand-orcid: #9fd468;
+$brand-scholar: $accent-cool;
+$brand-arxiv: #e86f7c;
 
 // Breakpoints
 $cut: 550px;

@@ -86,10 +86,10 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
     background-size: var(--news-bar-width) 100%;
     background-position: right top;
     background-repeat: no-repeat;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba($white, 0.05);
     border-left: none;
     border-radius: 0 999px 999px 0;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 14px 32px rgba($black, 0.28);
   }
 
   // Restrained nose fade at the curved head
@@ -211,7 +211,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba($accent, 0.16);
   border-radius: 12px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 36px rgba($black, 0.28);
   overflow: hidden;
 }
 
@@ -268,7 +268,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
     }
 
     .news-item-title {
-      color: #ffffff;
+      color: $white;
     }
 
     .news-item-tag {
@@ -380,7 +380,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba($text-secondary, 0.78);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba($white, 0.03);
   border: 1px solid rgba($text-secondary, 0.18);
   padding: 3px 7px;
   border-radius: 999px;
@@ -403,7 +403,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   text-transform: uppercase;
   color: $main;
   background: $accent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba($white, 0.14);
   padding: 4px 9px 3px 9px;
   border-radius: 999px;
   white-space: nowrap;
@@ -429,7 +429,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
     background: linear-gradient(
       105deg,
       transparent 15%,
-      rgba(255, 255, 255, 0.42) 50%,
+      rgba($white, 0.42) 50%,
       transparent 85%
     );
     transform: translateX(-125%);
@@ -481,7 +481,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
     transition: color 0.22s ease, border-color 0.22s ease;
 
     &:hover {
-      color: #ffffff;
+      color: $white;
       border-bottom-color: $accent;
     }
   }
@@ -543,7 +543,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
 
   &:hover .news-btn-count {
     background: rgba($accent, 0.3);
-    color: #ffffff;
+    color: $white;
   }
 }
 
@@ -586,7 +586,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
 .news-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 5, 12, 0.78);
+  background: rgba($backdrop, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -601,12 +601,12 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   overflow: hidden;
   border-radius: 14px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(167, 134, 252, 0.1) 0%, transparent 46%),
-    radial-gradient(circle at 0% 100%, rgba(110, 168, 254, 0.06) 0%, transparent 46%),
-    rgba(13, 13, 24, 0.96);
+    radial-gradient(circle at 100% 0%, rgba($accent, 0.1) 0%, transparent 46%),
+    radial-gradient(circle at 0% 100%, rgba($accent-cool, 0.06) 0%, transparent 46%),
+    rgba($surface-dark, 0.96);
   border: 1px solid rgba($accent, 0.26);
   box-shadow:
-    0 28px 80px rgba(0, 0, 0, 0.72),
+    0 28px 80px rgba($black, 0.72),
     0 0 40px rgba($accent, 0.1);
   opacity: 0;
   transform: translateY(16px) scale(0.975);
@@ -625,7 +625,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
       90deg,
       transparent 4%,
       rgba($accent, 0.75) 35%,
-      rgba(#6ea8fe, 0.55) 68%,
+      rgba($accent-cool, 0.55) 68%,
       transparent 96%
     );
     pointer-events: none;
@@ -644,7 +644,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
 .news-modal-header {
   padding: 20px 24px 16px;
   border-bottom: 1px solid rgba($accent, 0.14);
-  background: rgba(11, 11, 20, 0.68);
+  background: rgba($main, 0.68);
   flex-shrink: 0;
 
   @media (max-width: 640px) {
@@ -699,21 +699,13 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
 }
 
 .news-modal-close {
-  display: inline-flex;
-  align-items: center;
   gap: 7px;
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba($accent, 0.2);
+  background: rgba($white, 0.04);
+  border-color: rgba($accent, 0.2);
   color: $text-secondary;
-  cursor: pointer;
   flex-shrink: 0;
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    transform 0.22s ease;
 
   .news-modal-esc {
     font-family: 'IBM Plex Mono', monospace;
@@ -727,6 +719,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   }
 
   i {
+    color: inherit;
     font-size: 0.92rem;
   }
 
@@ -734,7 +727,8 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   &:focus-visible {
     background: rgba($accent, 0.16);
     border-color: $accent;
-    color: #ffffff;
+    color: $white;
+    transform: none;
     outline: none;
   }
 }
@@ -756,40 +750,25 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
 }
 
 .news-year-pill {
-  appearance: none;
-  -webkit-appearance: none;
-  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 5px 11px;
-  border-radius: 999px;
   background: rgba($accent, 0.06);
-  border: 1px solid rgba($accent, 0.18);
-  color: $text-secondary;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+  border-color: rgba($accent, 0.18);
 
   &:hover {
     background: rgba($accent, 0.14);
     border-color: rgba($accent, 0.4);
     color: $text-primary;
+    transform: none;
   }
 
   &.is-active {
     background: rgba($accent, 0.24);
     border-color: $accent;
-    color: #ffffff;
+    color: $white;
     box-shadow: 0 0 12px rgba($accent, 0.25);
-  }
-
-  &:focus-visible {
-    outline: 2px solid $accent;
-    outline-offset: 2px;
   }
 }
 
@@ -824,7 +803,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   box-sizing: border-box;
   padding: 6px 30px 6px 30px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba($white, 0.035);
   border: 1px solid rgba($accent, 0.2);
   color: $text-primary;
   font-family: 'Space Grotesk', sans-serif;
@@ -858,16 +837,14 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   right: 7px;
   width: 20px;
   height: 20px;
-  border-radius: 50%;
   border: none;
   background: rgba($accent, 0.16);
   color: $text-primary;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   font-size: 0.68rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+
+  i {
+    font-size: 0.68rem;
+  }
 
   &[hidden] {
     display: none;
@@ -905,12 +882,12 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
 
   &::before {
     top: 0;
-    background: linear-gradient(to bottom, rgba(13, 13, 24, 0.88), transparent);
+    background: linear-gradient(to bottom, rgba($surface-dark, 0.88), transparent);
   }
 
   &::after {
     bottom: 0;
-    background: linear-gradient(to top, rgba(13, 13, 24, 0.92), transparent);
+    background: linear-gradient(to top, rgba($surface-dark, 0.92), transparent);
   }
 
   &.can-scroll-top::before {
@@ -983,7 +960,7 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   align-items: center;
   gap: 10px;
   padding: 11px 24px;
-  background: rgba(13, 13, 24, 0.9);
+  background: rgba($surface-dark, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba($accent, 0.12);
@@ -1117,34 +1094,20 @@ body.is-news-modal-open .cosmic-scrollbar-wrapper {
   right: 18px;
   bottom: 16px;
   z-index: 6;
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(18, 18, 34, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba($accent, 0.35);
-  color: $text-primary;
-  font-family: 'IBM Plex Mono', monospace;
+  background: rgba($surface-elevated, 0.88);
+  border-color: rgba($accent, 0.35);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba($black, 0.45);
 
   &[hidden] {
     display: none;
   }
 
   i {
-    color: $accent;
     font-size: 0.7rem;
   }
 

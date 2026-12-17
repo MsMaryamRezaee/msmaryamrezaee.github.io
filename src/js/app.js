@@ -3,19 +3,19 @@
  * Main Particle Configuration
  * =========================================
  */
-const particleConfig = {
+function buildParticleConfig(particleColor, strokeColor) { return {
   "particles": {
     "number": {
       "value": 30,
       "density": { "enable": true, "value_area": 800 }
     },
     "color": {
-      // NOTE: This color must be manually synced with $text-primary in _config/_variables.scss
-      "value": "#EAEAEA" 
+      // Particle color read from CSS custom properties --color-particle
+      "value": particleColor
     },
     "shape": {
       "type": "polygon",
-      "stroke": { "width": 0, "color": "#000000" },
+      "stroke": { "width": 0, "color": strokeColor },
       "polygon": { "nb_sides": 6 }
     },
     "opacity": {
@@ -31,8 +31,8 @@ const particleConfig = {
     "line_linked": {
       "enable": true,
       "distance": 150,
-      // NOTE: This color must be manually synced with $text-primary in _config/_variables.scss
-      "color": "#EAEAEA", 
+      // Particle color read from CSS custom properties --color-particle
+      "color": particleColor,
       "opacity": 0.4,
       "width": 1
     },
@@ -63,7 +63,7 @@ const particleConfig = {
     }
   },
   "retina_detect": true
-};
+}; }
 
 
 /*
@@ -72,6 +72,10 @@ const particleConfig = {
  * =========================================
  */
 document.addEventListener("DOMContentLoaded", function () {
+  const rootStyles = getComputedStyle(document.documentElement);
+  const particleColor = rootStyles.getPropertyValue('--color-particle').trim();
+  const particleStrokeColor = rootStyles.getPropertyValue('--color-black').trim();
+  const particleConfig = buildParticleConfig(particleColor, particleStrokeColor);
   
   /* 1. Initialize SweetScroll */
   function getScrollOffset() {
@@ -192,6 +196,12 @@ document.addEventListener("DOMContentLoaded", function () {
           }, index * 50); // Speed up delay slightly (50ms) so long text doesn't take forever
         });
         typewriterObserver.unobserve(targetElement);
+        const introAction = targetElement.parentElement && targetElement.parentElement.querySelector('.intro-action');
+        if (introAction) {
+          setTimeout(() => {
+            introAction.classList.add('is-visible');
+          }, 450);
+        }
       }
     }, { threshold: 0.1 });
 
@@ -761,8 +771,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* 15. Hero Profile Links Touch Feedback */
-  const heroProfileLinks = document.querySelectorAll('.hero-profile-link');
+  /* 15. Bracket / Hero Profile Links Touch Feedback */
+  const heroProfileLinks = document.querySelectorAll('.btn-bracket, .hero-profile-link');
   if (heroProfileLinks.length > 0) {
     heroProfileLinks.forEach(link => {
       link.addEventListener('touchstart', () => {

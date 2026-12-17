@@ -69,66 +69,38 @@
   display: flex;
   justify-content: center;
   text-align: center;
-  
-  // Re-enables clicking exclusively for the links, shrink-wrapping the boundary
-  a {
-    pointer-events: auto; 
-    margin: 5px; 
-    display: inline-flex; 
-    border-radius: 50%; 
-    text-decoration: none; // Strips the default browser link underline
-  }
-  
-  .icon {
-    text-align: center;
-    color: $text-primary;
 
-    display: inline-flex;    /* Makes the circle a flex container */
-    justify-content: center; /* Centers horizontally */
-    align-items: center;     /* Centers vertically */
-    
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
-    padding: 10px;
-    margin: 0; // Removed margin so the  tag hugs the visible border perfectly
-    border-radius: 50%;
-    border: 2px solid $text-primary;
-    transition: all .7s;
+  // Re-enables clicking exclusively for the links inside pointer-events: none hero content
+  .btn-icon {
+    pointer-events: auto;
+    margin: 5px;
+    transition:
+      background-color 0.7s ease,
+      border-color 0.7s ease,
+      color 0.7s ease;
 
-    &.fa-file-text {
-      font-size: 18px; // Slightly smaller on mobile (default is 20px)
-    }
-    &.fa-flask::before {
-      position: relative;
-      top: -1px; 
-    }
-    &.fa-palette::before {
-      position: relative;
-      top: -0.075px; 
-    }
-    &.fa-eye::before {
-      position: relative;
-      top: -0.075px; 
-    }
-
-    &:hover {
-      color: $main;
-      background: $text-primary;
-    }
-    &:active {
-      color: $main;
-      background: $text-primary;
-    }
-    
-    // Laptop/Desktop Sizes
-    @media only screen and (min-width:$cut) {
-      width: 28px;
-      height: 28px;
-      font-size: 28px;
-
+    .icon {
       &.fa-file-text {
-        font-size: 24px;
+        font-size: 18px;
+
+        @media only screen and (min-width: $cut) {
+          font-size: 24px;
+        }
+      }
+
+      &.fa-flask::before {
+        position: relative;
+        top: -1px;
+      }
+
+      &.fa-palette::before {
+        position: relative;
+        top: -0.075px;
+      }
+
+      &.fa-eye::before {
+        position: relative;
+        top: -0.075px;
       }
     }
   }
@@ -160,141 +132,14 @@
       box-shadow 0.35s ease;
   }
 
+  .hero-profile-link {
+    pointer-events: auto;
+  }
+
   &:has(.hero-profile-link:hover, .hero-profile-link:focus-visible, .hero-profile-link:active, .hero-profile-link.is-touched) .profile-sep {
     transform: rotate(135deg) scale(1.25);
     background: $accent;
     box-shadow: 0 0 10px rgba($accent, 0.9);
-  }
-}
-
-.hero-profile-link {
-  position: relative;
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 10px;
-  border-radius: 5px;
-  text-decoration: none;
-  color: rgba($text-primary, 0.72);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  background: transparent;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  transition:
-    color 0.3s ease,
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    transform 0.35s cubic-bezier(0.2, 1, 0.3, 1);
-
-  @media only screen and (min-width: $cut) {
-    font-size: 0.76rem;
-    padding: 5px 12px;
-  }
-
-  // Viewfinder corner brackets
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    border: 1.5px solid $accent;
-    pointer-events: none;
-    opacity: 0;
-    transition:
-      transform 0.38s cubic-bezier(0.2, 1, 0.3, 1),
-      opacity 0.3s ease,
-      width 0.38s cubic-bezier(0.2, 1, 0.3, 1),
-      height 0.38s cubic-bezier(0.2, 1, 0.3, 1);
-  }
-
-  &::before {
-    top: 0;
-    left: 0;
-    border-right: none;
-    border-bottom: none;
-    border-top-left-radius: 3px;
-    transform: translate(-5px, -4px);
-  }
-
-  &::after {
-    bottom: 0;
-    right: 0;
-    border-left: none;
-    border-top: none;
-    border-bottom-right-radius: 3px;
-    transform: translate(5px, 4px);
-  }
-
-  .profile-shimmer {
-    position: absolute;
-    inset: 0;
-    border-radius: 5px;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -80%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba($accent, 0.28),
-        rgba(255, 255, 255, 0.22),
-        transparent
-      );
-      transform: skewX(-22deg);
-      transition: left 0.6s cubic-bezier(0.2, 1, 0.3, 1);
-    }
-  }
-
-  .profile-label {
-    position: relative;
-    z-index: 1;
-    margin-right: -0.22em;
-    transition: text-shadow 0.35s ease;
-  }
-
-  &:hover,
-  &:focus-visible,
-  &:active,
-  &.is-touched {
-    color: #ffffff;
-    background: rgba($accent, 0.08);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow:
-      0 0 22px rgba($accent, 0.16),
-      inset 0 0 12px rgba($accent, 0.06);
-    transform: translateY(-1px);
-    outline: none;
-
-    &::before,
-    &::after {
-      opacity: 1;
-      transform: translate(0, 0);
-      width: 10px;
-      height: 10px;
-      filter: drop-shadow(0 0 6px rgba($accent, 0.8));
-    }
-
-    .profile-shimmer::before {
-      left: 135%;
-    }
-
-    .profile-label {
-      text-shadow: 0 0 14px rgba($accent, 0.55);
-    }
   }
 }
 

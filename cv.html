@@ -17,11 +17,12 @@ permalink: /cv
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | prepend: site.baseurl }}">
 
   <style>
     body {
-      background-color: #121221;
-      color: #EAEAEA;
+      background-color: var(--color-main);
+      color: var(--color-text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       align-items: center;
@@ -29,13 +30,13 @@ permalink: /cv
       min-height: 100vh;
       margin: 0;
       padding: 24px;
-      background-image: 
-        radial-gradient(circle at 50% 20%, rgba(187, 134, 252, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(3, 218, 198, 0.04) 0%, transparent 40%);
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(var(--color-accent-rgb), 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(var(--color-accent-cool-rgb), 0.06) 0%, transparent 40%);
     }
     .card {
-      background: rgba(26, 26, 46, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(var(--color-surface-elevated-rgb), 0.78);
+      border: 1px solid rgba(var(--color-white-rgb), 0.1);
       border-radius: 16px;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -43,38 +44,21 @@ permalink: /cv
       text-align: center;
       max-width: 480px;
       width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 40px rgba(var(--color-black-rgb), 0.45);
     }
     h1 {
       font-size: 1.35rem;
       font-weight: 600;
+      margin-top: 0;
+      padding-top: 0;
       margin-bottom: 10px;
-      color: #FFFFFF;
+      color: var(--color-white);
     }
     p {
       font-size: 0.95rem;
-      color: #9E9EB8;
+      color: var(--color-text-secondary);
       margin-bottom: 24px;
       line-height: 1.5;
-    }
-    a.btn {
-      display: inline-block;
-      background-color: #bb86fc;
-      color: #121221;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(187, 134, 252, 0.25);
-      width: 100%;
-      box-sizing: border-box;
-    }
-    a.btn:hover {
-      background-color: #cf9eff;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(187, 134, 252, 0.4);
     }
   </style>
 
@@ -87,7 +71,7 @@ permalink: /cv
   <main class="card">
     <h1>Redirecting to CV...</h1>
     <p>Taking you to Maryam Rezaee's Curriculum Vitae. If you aren't redirected automatically, please click below.</p>
-    <a href="/assets/files/MaryamRezaeeCV2026.pdf" class="btn">Open CV Document</a>
+    <a href="/assets/files/MaryamRezaeeCV2026.pdf" class="btn btn-primary btn-block">Open CV Document</a>
   </main>
 </body>
 </html>

@@ -26,7 +26,7 @@
     background-color: color.adjust($main, $lightness: 1.5%);
     border: 1px solid color.adjust($line, $lightness: -24%);
     border-radius: 10px;
-    box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 60%);
+    box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 60%);
   }
 
   // Common Meta Badges
@@ -85,7 +85,7 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 1px;
-    background: color.change($accent-secondary, $alpha: 0.35);
+    background: color.change($accent-dark, $alpha: 0.35);
     border: 1px solid color.change($accent, $alpha: 0.25);
     color: $text-primary;
 
@@ -335,7 +335,7 @@
     background-color: color.adjust($main, $lightness: 1.5%);
     border: 1px solid color.adjust($line, $lightness: -24%);
     border-radius: 8px;
-    box-shadow: 0 0 20px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 50%);
+    box-shadow: 0 0 20px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 50%);
 
     // --- DESKTOP & TABLET (Two-Column Layout: >= 768px) ---
     // In .research-entry: grid-template-columns: 140px minmax(0, 1fr); gap: 36px;
@@ -751,19 +751,19 @@
       background-color: color.adjust($main, $lightness: 3.5%);
       border: 1px solid color.adjust($line, $lightness: -20%);
       border-radius: 8px;
-      box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 60%);
+      box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 60%);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 
       @media only screen and (min-width: 768px) {
         padding: 28px;
         gap: 16px;
         border-radius: 10px;
-        box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 60%);
+        box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 60%);
       }
 
       &:hover {
         border-color: $accent;
-        box-shadow: 0 4px 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 70%);
+        box-shadow: 0 4px 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 70%);
         transform: translateY(-2px);
       }
 
@@ -1008,7 +1008,7 @@
     border: 1px solid color.adjust($line, $lightness: -22%);
     border-top: none; // Real gap border: top edge is framed with curved corner caps and accent line
     border-radius: 10px;
-    box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 60%);
+    box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 60%);
     padding: 34px 30px 28px 30px;
     // BASE TRANSITION: Include opacity and transform for .js-reveal entrance and hover-out
     transition: opacity 0.6s ease-out, transform 0.6s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1073,7 +1073,7 @@
     &:hover {
       border-color: color.change($accent, $alpha: 0.35);
       border-top: none;
-      box-shadow: 0 0 25px rgba($accent, 0.12), 0 4px 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 70%);
+      box-shadow: 0 0 25px rgba($accent, 0.12), 0 4px 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 70%);
 
       &::before {
         border-top-color: $accent;
@@ -1234,7 +1234,7 @@
           left: 0;
           right: 0;
           bottom: 0;
-          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+          background: linear-gradient(90deg, transparent, rgba($white, 0.45), transparent);
           transform: translateX(-100%);
           transition: transform 0.6s ease;
           pointer-events: none;
@@ -1349,7 +1349,7 @@
           left: 0;
           right: 0;
           bottom: 0;
-          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+          background: linear-gradient(90deg, transparent, rgba($white, 0.28), transparent);
           transform: translateX(-100%);
           transition: transform 0.6s ease;
           pointer-events: none;
@@ -1357,7 +1357,7 @@
 
         // Hover: flare-up with glowing aura & glimmer (NO translateY / no lifting!)
         &:hover {
-          color: #ffffff;
+          color: $white;
           border-color: color.change($accent, $alpha: 0.75);
           background: color.change($accent, $alpha: 0.45);
           box-shadow: 0 0 16px rgba($accent, 0.35), inset 0 0 8px rgba($accent, 0.2);
@@ -1783,7 +1783,7 @@
           border-color: color.change($accent, $alpha: 0.45);
           color: color.adjust($text-primary, $lightness: 10%);
           transform: translateY(-1.5px);
-          box-shadow: 0 4px 12px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 60%);
+          box-shadow: 0 4px 12px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 60%);
 
           &::before {
             background: $accent;
@@ -1816,7 +1816,7 @@
       border: 1px solid color.adjust($line, $lightness: -22%);
       border-left: 2px solid $accent;
       border-radius: 8px;
-      box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, #000 80%), transparent 60%);
+      box-shadow: 0 0 30px color-mix(in srgb, color-mix(in srgb, $main, $black 80%), transparent 60%);
       @include text-justified-hyphens;
 
       @media only screen and (min-width: 600px) {
@@ -2267,7 +2267,7 @@
       background-color: color.adjust($main, $lightness: -0.5%);
       border: 1px solid color.adjust($line, $lightness: -24%);
       border-radius: 6px;
-      box-shadow: inset 0 0 25px color-mix(in srgb, color-mix(in srgb, $main, #000 70%), transparent 30%);
+      box-shadow: inset 0 0 25px color-mix(in srgb, color-mix(in srgb, $main, $black 70%), transparent 30%);
 
       @media only screen and (min-width: 768px) {
         padding: 20px;

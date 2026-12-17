@@ -60,9 +60,9 @@
   0%, 100% {
     background-image:
       linear-gradient($accent, $accent),            
-      linear-gradient(#fff, #fff),                  
+      linear-gradient($white, $white),                  
       linear-gradient($line, $line),                
-      linear-gradient($accent-secondary, $accent-secondary), 
+      linear-gradient($accent-dark, $accent-dark), 
       linear-gradient($accent, $accent),            
       linear-gradient($line, $line),                
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)})); 
@@ -76,10 +76,10 @@
   16% {
     background-image:
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
@@ -91,12 +91,12 @@
   }
   33% {
     background-image:
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($line, $line),
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
       6px 3px, 4px 1px, 3px 1px, 7px 2px, 2px 1px, 1px 1px, 
@@ -107,10 +107,10 @@
   }
   50% {
     background-image:
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
@@ -124,10 +124,10 @@
   66% {
     background-image:
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
@@ -141,10 +141,10 @@
     background-image:
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
-      linear-gradient(#fff, #fff),
+      linear-gradient($accent-dark, $accent-dark),
+      linear-gradient($white, $white),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
       6px 2px, 4px 1px, 4px 2px, 2px 1px, 2px 1px, 1px 1px, 
@@ -160,9 +160,9 @@
   0%, 100% {
     background-image:
       linear-gradient($accent, $accent),            
-      linear-gradient(#fff, #fff),                  
+      linear-gradient($white, $white),                  
       linear-gradient($line, $line),                
-      linear-gradient($accent-secondary, $accent-secondary), 
+      linear-gradient($accent-dark, $accent-dark), 
       linear-gradient($accent, $accent),            
       linear-gradient($line, $line),                
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));                
@@ -176,10 +176,10 @@
   16% {
     background-image:
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
@@ -191,12 +191,12 @@
   }
   33% {
     background-image:
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($line, $line),
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
       3px 6px, 1px 4px, 1px 3px, 2px 7px, 1px 2px, 1px 1px, 
@@ -207,10 +207,10 @@
   }
   50% {
     background-image:
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
@@ -224,10 +224,10 @@
   66% {
     background-image:
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient(#fff, #fff),
+      linear-gradient($white, $white),
       linear-gradient($accent, $accent),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
@@ -241,10 +241,10 @@
     background-image:
       linear-gradient($accent, $accent),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
-      linear-gradient(#fff, #fff),
+      linear-gradient($accent-dark, $accent-dark),
+      linear-gradient($white, $white),
       linear-gradient($line, $line),
-      linear-gradient($accent-secondary, $accent-secondary),
+      linear-gradient($accent-dark, $accent-dark),
       linear-gradient(var(--g-mask-color, #{color.change($main, $alpha: 0.8)}), var(--g-mask-color, #{color.change($main, $alpha: 0.8)}));
     background-size:
       2px 6px, 1px 4px, 2px 4px, 1px 2px, 1px 2px, 1px 1px, 

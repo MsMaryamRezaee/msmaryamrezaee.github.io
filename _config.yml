@@ -3,6 +3,7 @@ short_description: Computer science researcher in trustworthy AI by trade; coder
 
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://maryamrezaee.me" # the base hostname & protocol
+theme_color: "#0B0B14" # Synced with $main in src/styles/_config/_variables.scss
 
 user_name: Maryam Rezaee
 # user_title: AI Researcher
