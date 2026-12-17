@@ -263,7 +263,7 @@
     }
 
     @media only screen and (max-width: 550px) {
-      padding: 22px 20px; /* Tighter padding on mobile so text & card are compact */
+      padding: 30px 35px; /* Tighter padding on mobile so text & card are compact */
       border-radius: 8px;
     }
   }
@@ -315,7 +315,7 @@
     align-items: center;
     justify-content: center;
     gap: 14px;
-    margin-top: 26px;
+    margin-top: 30px;
     opacity: 0;
     transform: translateY(8px);
     transition:
@@ -334,7 +334,7 @@
     }
 
     @media only screen and (max-width: 550px) {
-      margin-top: 18px;
+      margin-top: 22px;
       gap: 10px;
     }
 
