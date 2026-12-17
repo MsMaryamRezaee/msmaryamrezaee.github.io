@@ -51,11 +51,19 @@
     }
   }
 
-  #intro .page-section {
-    margin-top: 20px;
+  #intro {
+    --scroll-offset: -115;
 
     @media only screen and (min-width: $cut) {
-      margin-top: 100px;
+      --scroll-offset: -150;
+    }
+
+    .page-section {
+      margin-top: 20px;
+
+      @media only screen and (min-width: $cut) {
+        margin-top: 100px;
+      }
     }
   }
   #highlights .page-section {

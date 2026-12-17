@@ -490,32 +490,23 @@
 
 
   // --- 7. "Construction" Section / CTA Bar ---
-  @keyframes progressStuck {
-    0% { transform: scaleX(0); } 
-    100% { transform: scaleX(1); } 
-  }
-
-  @keyframes progressShimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-
   .full-width-cta {
     width: 100%;
     background-color: color.adjust($main, $lightness: 2%); 
     border-top: 1px solid rgba($accent, 0.15);
     border-bottom: 1px solid rgba($accent, 0.15);
-    padding: 50px 0 40px 0;
+    padding: 32px 0 28px 0;
     margin-top: 188px; 
     margin-bottom: 0;
 
+    .cta-text.is-visible,
+    .cta-action.is-visible {
+      will-change: auto;
+    }
+
     // Target the text block that has the .js-reveal (.is-visible) class
     .cta-text.is-visible .progress-bar {
-      animation: progressStuck 4s cubic-bezier(0.1, 0.7, 0.1, 1) 0.4s both;
-      
-      &::after {
-        animation: progressShimmer 1.5s infinite;
-      }
+      transform: scaleX(1);
     }
     
     @media only screen and (min-width: 768px) {
@@ -527,14 +518,15 @@
       margin: 0 auto; 
       display: flex;
       flex-direction: column;
-      gap: 25px;
-      width: 80%;
+      gap: 18px;
+      width: 86%;
 
       @media only screen and (min-width: 768px) {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
         gap: 40px;
+        width: 80%;
       }
     }
 
@@ -543,28 +535,44 @@
       max-width: 650px;
 
       .cta-title {
-        margin: 0 0 20px 0;
+        margin: 0 0 14px 0;
         padding: 0;
-        font-size: 1.15rem;
+        font-size: 0.94rem;
         color: $text-primary;
         text-transform: uppercase;
-        letter-spacing: 2px;
+        letter-spacing: 1.6px;
         display: flex;
         align-items: center;
+
+        @media only screen and (min-width: 768px) {
+          margin: 0 0 20px 0;
+          font-size: 1.15rem;
+          letter-spacing: 2px;
+        }
         
         .accent-icon {
           color: $accent;
-          margin-right: 12px;
-          font-size: 1.25rem;
+          margin-right: 9px;
+          font-size: 1rem;
+
+          @media only screen and (min-width: 768px) {
+            margin-right: 12px;
+            font-size: 1.25rem;
+          }
         }
       }
 
       p {
         margin: 0;
-        font-size: 0.95rem;
+        font-size: 0.82rem;
         color: $text-secondary;
-        line-height: 1.7;
+        line-height: 1.55;
         @include text-justified-hyphens;
+
+        @media only screen and (min-width: 768px) {
+          font-size: 0.92rem;
+          line-height: 1.7;
+        }
 
         strong {
           color: $text-primary;
@@ -576,37 +584,26 @@
     // Visual "Loading" Bar decoration
     .progress-bar-container {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: rgba($text-primary, 0.05); // Dark track background
       border-radius: 3px;
-      margin: 0 0 30px 0;
+      margin: 0 0 16px 0;
       overflow: hidden;
       border: 1px solid rgba($text-primary, 0.05);
+
+      @media only screen and (min-width: 768px) {
+        height: 6px;
+        margin: 0 0 26px 0;
+      }
       
       .progress-bar {
         height: 100%;
         width: 65%; 
         transform-origin: left; 
-        will-change: transform; 
         border-radius: 3px;
-        background-color: $accent;
+        background: linear-gradient(90deg, $accent-secondary, $accent);
         transform: scaleX(0); 
-        position: relative;
-        overflow: hidden;
-        
-        // GPU-accelerated smooth glare
-        &::after {
-          content: '';
-          position: absolute;
-          top: 0; left: 0; right: 0; bottom: 0;
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.4), // The center glow
-            transparent
-          );
-          transform: translateX(-100%); // Starts off-screen to the left
-        }
+        transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
       }
     }
 
@@ -622,10 +619,16 @@
       .btn {
         display: flex;
         width: 100%;
+        padding: 11px 20px;
+        font-size: 0.8rem;
+        letter-spacing: 1.2px;
 
         @media only screen and (min-width: 768px) {
           display: inline-flex;
           width: auto;
+          padding: 15px 30px;
+          font-size: 0.94rem;
+          letter-spacing: 1.5px;
         }
       }
     }

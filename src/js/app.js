@@ -75,6 +75,14 @@ document.addEventListener("DOMContentLoaded", function () {
   
   /* 1. Initialize SweetScroll */
   function getScrollOffset() {
+    const introEl = document.getElementById('intro');
+    if (introEl) {
+      const raw = getComputedStyle(introEl).getPropertyValue('--scroll-offset').trim();
+      const parsed = parseFloat(raw);
+      if (!Number.isNaN(parsed)) {
+        return parsed;
+      }
+    }
     return window.innerWidth <= 550 ? -115 : -150;
   }
 

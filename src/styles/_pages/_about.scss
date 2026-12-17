@@ -1144,6 +1144,18 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+
+    a {
+      color: $accent;
+      text-decoration: none;
+      border-bottom: 1px solid rgba($accent, 0.4);
+      transition: color 0.25s ease, border-color 0.25s ease;
+
+      &:hover {
+        color: $text-primary;
+        border-bottom-color: $accent;
+      }
+    }
   }
 
   .news-action {
