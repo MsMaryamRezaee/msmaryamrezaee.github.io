@@ -90,6 +90,69 @@ description: Me, I guess.
 
   </div>
 
+  <!-- EXTERNAL PROFILES BAR -->
+  <div class="about-profiles-section js-reveal" aria-label="External Profiles">
+    <div class="profiles-bar-header">
+      <span class="profiles-node" aria-hidden="true"></span>
+      <span class="profiles-label">External Profiles</span>
+      <span class="profiles-trace" aria-hidden="true"></span>
+    </div>
+
+    <div class="profiles-grid">
+      <a class="profile-index-card profile-card--github" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">
+        <div class="profile-card-top">
+          <span class="profile-icon-badge" aria-hidden="true">
+            <i class="si si-github"></i>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square profile-card-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="profile-card-body">
+          <span class="profile-card-title">GitHub</span>
+          <span class="profile-card-id">@{{ site.github_username }}</span>
+        </div>
+      </a>
+
+      <a class="profile-index-card profile-card--orcid" href="https://orcid.org/{{ site.orcid_id }}" target="_blank" rel="noopener noreferrer">
+        <div class="profile-card-top">
+          <span class="profile-icon-badge" aria-hidden="true">
+            <i class="si si-orcid"></i>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square profile-card-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="profile-card-body">
+          <span class="profile-card-title">ORCID</span>
+          <span class="profile-card-id">{{ site.orcid_id }}</span>
+        </div>
+      </a>
+
+      <a class="profile-index-card profile-card--scholar" href="https://scholar.google.com/citations?user={{ site.scholar_id }}" target="_blank" rel="noopener noreferrer">
+        <div class="profile-card-top">
+          <span class="profile-icon-badge" aria-hidden="true">
+            <i class="si si-googlescholar"></i>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square profile-card-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="profile-card-body">
+          <span class="profile-card-title">Google Scholar</span>
+          <span class="profile-card-id">{{ site.scholar_id }}</span>
+        </div>
+      </a>
+
+      <a class="profile-index-card profile-card--arxiv" href="https://arxiv.org/a/{{ site.arxiv_id }}.html" target="_blank" rel="noopener noreferrer">
+        <div class="profile-card-top">
+          <span class="profile-icon-badge" aria-hidden="true">
+            <i class="si si-arxiv"></i>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square profile-card-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="profile-card-body">
+          <span class="profile-card-title">arXiv</span>
+          <span class="profile-card-id">{{ site.arxiv_id }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
   <!-- NEWS -->
   <div class="about-news-section js-reveal">
     

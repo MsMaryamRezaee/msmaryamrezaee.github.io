@@ -886,6 +886,280 @@
 
 
   /* ------------------------------------------------------------------------
+     5.5. External Profiles Index Bar
+     ------------------------------------------------------------------------ */
+
+  .about-profiles-section {
+    margin-top: 36px;
+    position: relative;
+    z-index: 10;
+
+    @media only screen and (min-width: 900px) {
+      margin-top: 44px;
+    }
+
+    &.is-visible {
+      will-change: auto;
+    }
+  }
+
+  .profiles-bar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+
+    .profiles-node {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: $accent;
+      box-shadow: 0 0 8px rgba($accent, 0.7);
+      flex-shrink: 0;
+    }
+
+    .profiles-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba($text-secondary, 0.78);
+      white-space: nowrap;
+    }
+
+    .profiles-trace {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba($accent, 0.35), rgba($line, 0.2) 55%, transparent);
+    }
+  }
+
+  .profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    @media only screen and (min-width: 900px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .profile-index-card {
+    --card-accent: #{$accent};
+    --card-accent-rgb: 167, 134, 252;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    overflow: hidden;
+    background: linear-gradient(145deg, color.adjust($main, $lightness: 4%), color.adjust($main, $lightness: 1.8%));
+    border: 1px solid rgba($accent, 0.16);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    @media only screen and (min-width: 900px) {
+      padding: 15px 16px 16px;
+      gap: 16px;
+    }
+
+    &.profile-card--github {
+      --card-accent: #a786fc;
+      --card-accent-rgb: 167, 134, 252;
+    }
+
+    &.profile-card--orcid {
+      --card-accent: #9fd468;
+      --card-accent-rgb: 159, 212, 104;
+    }
+
+    &.profile-card--scholar {
+      --card-accent: #6ea8fe;
+      --card-accent-rgb: 110, 168, 254;
+    }
+
+    &.profile-card--arxiv {
+      --card-accent: #e86f7c;
+      --card-accent-rgb: 232, 111, 124;
+    }
+
+    // Top laser-trace accent bar
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+      transform: scaleX(0.3);
+      opacity: 0.45;
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    // Subtle corner ambient glow
+    &::after {
+      content: '';
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--card-accent-rgb), 0.16) 0%, transparent 70%);
+      opacity: 0.35;
+      transition:
+        opacity 0.35s ease,
+        transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .profile-card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(var(--card-accent-rgb), 0.08);
+      border: 1px solid rgba(var(--card-accent-rgb), 0.24);
+      color: var(--card-accent);
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease;
+
+      @media only screen and (min-width: 900px) {
+        width: 36px;
+        height: 36px;
+      }
+
+      i {
+        font-size: 1rem;
+        line-height: 1;
+        font-style: normal;
+
+        &[class*="si-"] {
+          font-family: "Simple Icons";
+        }
+      }
+    }
+
+    .profile-card-arrow {
+      font-size: 0.72rem;
+      color: rgba($text-secondary, 0.55);
+      transition:
+        color 0.3s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-card-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .profile-card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: $text-primary;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.25s ease;
+
+      @media only screen and (min-width: 900px) {
+        font-size: 0.92rem;
+      }
+    }
+
+    .profile-card-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.02em;
+      color: rgba($text-secondary, 0.78);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.25s ease;
+
+      @media only screen and (min-width: 900px) {
+        font-size: 0.72rem;
+      }
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      transform: translateY(-3px);
+      border-color: rgba(var(--card-accent-rgb), 0.52);
+      background: linear-gradient(145deg, color.adjust($main, $lightness: 5.5%), color.adjust($main, $lightness: 2.2%));
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.42),
+        0 0 18px rgba(var(--card-accent-rgb), 0.14);
+      outline: none;
+
+      &::before {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+
+      &::after {
+        opacity: 0.9;
+        transform: scale(1.25);
+      }
+
+      .profile-icon-badge {
+        background: rgba(var(--card-accent-rgb), 0.18);
+        border-color: rgba(var(--card-accent-rgb), 0.6);
+        transform: scale(1.06);
+        box-shadow: 0 0 12px rgba(var(--card-accent-rgb), 0.28);
+      }
+
+      .profile-card-arrow {
+        color: var(--card-accent);
+        transform: translate(2px, -2px);
+      }
+
+      .profile-card-title {
+        color: #ffffff;
+      }
+
+      .profile-card-id {
+        color: rgba($text-primary, 0.85);
+      }
+    }
+  }
+
+
+  /* ------------------------------------------------------------------------
      6. News & Timeline Feed Section
      ------------------------------------------------------------------------ */
 
