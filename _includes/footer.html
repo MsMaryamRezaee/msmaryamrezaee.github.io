@@ -25,14 +25,14 @@
         </div>
       </div>
 
-      <!-- Column 3: Connect (Icons) -->
+      <!-- Column 3: Profiles (External Icons) -->
       <div class="footer-col social-col">
-        <h4>Connect</h4>
+        <h4>Profiles</h4>
         <div class="footer-icons">
-          <a aria-label="My E-Mail" href="mailto:{{site.email}}" data-tooltip="E-Mail"><i class="icon fa-solid fa-envelope"></i></a>
-          <a aria-label="My Telegram" target="_blank" rel="noopener noreferrer" href="https://telegram.me/{{site.telegram_username}}" data-tooltip="Telegram"><i class="icon fa-brands fa-telegram" aria-hidden="true"></i></a>
-          <a aria-label="My Github" target="_blank" rel="noopener noreferrer" href="https://github.com/{{site.github_username}}" data-tooltip="Github"><i class="icon fa-brands fa-github-alt" aria-hidden="true"></i></a>
-          <a aria-label="My Tumblr" target="_blank" rel="noopener noreferrer" href="{{ site.me_url | default: 'https://me.maryamrezaee.me' }}" data-tooltip="Tumblr"><i class="icon fa-brands fa-tumblr" aria-hidden="true"></i></a>
+          <a aria-label="My GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/{{ site.github_username }}" data-tooltip="GitHub"><i class="icon si si-github" aria-hidden="true"></i></a>
+          <a aria-label="My ORCID" target="_blank" rel="noopener noreferrer" href="https://orcid.org/{{ site.orcid_id }}" data-tooltip="ORCID"><i class="icon si si-orcid" aria-hidden="true"></i></a>
+          <a aria-label="My Google Scholar" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user={{ site.scholar_id }}" data-tooltip="Scholar"><i class="icon si si-googlescholar" aria-hidden="true"></i></a>
+          <a aria-label="My arXiv" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/a/{{ site.arxiv_id }}.html" data-tooltip="arXiv"><i class="icon si si-arxiv" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>

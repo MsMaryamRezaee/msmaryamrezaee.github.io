@@ -1766,28 +1766,61 @@
 
 
   /* ------------------------------------------------------------------------
-     8. Call-to-Action (CTA) Dual Cards
+     8. Call-to-Action (CTA) Full-Width Illuminated Band
      ------------------------------------------------------------------------ */
 
   .about-cta-section {
-    margin-top: 160px;
+    width: 100%;
+    margin-top: 140px;
     position: relative;
     z-index: 10;
+
+    &.is-visible {
+      will-change: auto;
+    }
   }
 
-  .cta-glass-card {
-    background: color.adjust($main, $lightness: 3%);
-    border: 1px solid rgba($accent, 0.15);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-    border-radius: 12px;
+  .about-cta-band {
+    width: 100%;
+    position: relative;
+    overflow: visible;
+    padding: 40px 0;
+    background:
+      radial-gradient(ellipse 45% 90% at 15% 0%, rgba(167, 134, 252, 0.11), transparent 70%),
+      radial-gradient(ellipse 45% 90% at 85% 100%, rgba(110, 168, 254, 0.09), transparent 70%),
+      linear-gradient(180deg, color.adjust($main, $lightness: 3.2%) 0%, color.adjust($main, $lightness: 1.6%) 100%);
+    border-top: 1px solid rgba($accent, 0.22);
+    border-bottom: 1px solid rgba($accent, 0.14);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+
+    @media only screen and (min-width: 900px) {
+      padding: 52px 0;
+    }
+
+    // Top luminous laser trace
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 5%, rgba($accent, 0.7) 35%, rgba(#6ea8fe, 0.65) 65%, transparent 95%);
+      pointer-events: none;
+    }
+  }
+
+  .cta-band-inner {
+    margin: 0 auto;
+    max-width: 1040px;
     display: flex;
     flex-direction: column;
-    padding: 40px;
-    gap: 30px;
+    gap: 32px;
 
     @media only screen and (min-width: 900px) {
       flex-direction: row;
       align-items: stretch;
+      gap: 48px;
     }
   }
 
@@ -1798,16 +1831,35 @@
     justify-content: flex-start;
 
     h3 {
-      margin: -22px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px 0;
+      padding-top: 0;
       color: $text-primary;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: 2px;
+      text-transform: uppercase;
+
+      .cta-node {
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: $accent;
+        box-shadow: 0 0 10px rgba($accent, 0.8);
+        flex-shrink: 0;
+      }
+    }
+
+    &.cta-block--thoughts h3 .cta-node {
+      background: #6ea8fe;
+      box-shadow: 0 0 10px rgba(110, 168, 254, 0.8);
     }
 
     p {
       color: $text-secondary;
       font-size: 0.9rem;
-      margin: 0 0 25px 0;
+      margin: 0 0 24px 0;
       line-height: 1.6;
     }
 
@@ -1817,18 +1869,19 @@
       grid-template-columns: 1fr auto;
       grid-template-rows: auto auto;
       column-gap: 40px;
+      row-gap: 8px;
       align-items: center;
 
       h3 {
         grid-column: 1;
         grid-row: 1;
-        margin: -15px 0 -10px 0;
+        margin: 0;
       }
 
       p {
         grid-column: 1;
         grid-row: 2;
-        margin: -20px 0 0 0;
+        margin: 0;
       }
 
       .btn-group {
@@ -1845,24 +1898,28 @@
   .cta-divider {
     width: 100%;
     height: 1px;
-    background: rgba($accent, 0.2);
+    background: linear-gradient(90deg, transparent, rgba($accent, 0.35), transparent);
     flex-shrink: 0;
 
     @media only screen and (min-width: 900px) {
       width: 1px;
       height: auto;
       align-self: stretch;
+      background: linear-gradient(180deg, transparent, rgba($accent, 0.35), transparent);
     }
   }
 
   .btn-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
     margin-top: auto; // Aligns button pairs along card bottom across uneven descriptions
 
     .btn {
       flex: 1 1 auto;
+      padding: 12px 18px;
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
     }
 
     // Symmetrical stacking across laptop viewports

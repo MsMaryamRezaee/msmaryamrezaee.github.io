@@ -78,7 +78,6 @@
   -webkit-appearance: none;
   outline: none;
   transition:
-    background 0.3s ease,
     background-color 0.25s ease,
     border-color 0.25s ease,
     color 0.25s ease,
@@ -155,11 +154,8 @@
   font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  background: linear-gradient(
-    135deg,
-    color.mix($accent, $main, 16%),
-    color.mix($accent-secondary, $main, 26%)
-  );
+  background-color: color.mix($accent-secondary, $main, 26%);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 68%);
   border: 1px solid rgba($accent, 0.26);
   color: $text-primary;
   box-shadow:
@@ -172,11 +168,7 @@
 
   &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
   &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
-    background: linear-gradient(
-      135deg,
-      $accent,
-      color.adjust($accent-secondary, $lightness: 14%)
-    );
+    background-color: $accent;
     border-color: rgba(255, 255, 255, 0.25);
     color: $main;
     transform: translateY(-2px);
@@ -194,17 +186,14 @@
   }
 
   &.btn-blur {
-    background: linear-gradient(
-      135deg,
-      rgba($accent, 0.12),
-      rgba($accent-secondary, 0.22)
-    );
+    background-color: rgba($accent-secondary, 0.24);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transform: translateZ(0);
 
     &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
     &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      background-color: $accent;
       transform: translateY(-2px) translateZ(0);
     }
   }
@@ -213,7 +202,8 @@
 /* --- 2. Luminous Solid Accent --- */
 .btn-primary {
   @include btn-sheen(0.22);
-  background: linear-gradient(135deg, color.adjust($accent, $lightness: 3%), $accent);
+  background-color: $accent;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 65%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: $main;
   box-shadow: 0 3px 14px rgba($accent, 0.28);
@@ -224,7 +214,7 @@
 
   &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
   &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
-    background: color.adjust($accent, $lightness: 8%);
+    background-color: color.adjust($accent, $lightness: 8%);
     border-color: rgba(255, 255, 255, 0.22);
     color: $main;
     transform: translateY(-2px);
@@ -232,11 +222,7 @@
   }
 
   &.btn-blur {
-    background: linear-gradient(
-      135deg,
-      rgba(color.adjust($accent, $lightness: 4%), 0.84),
-      rgba($accent, 0.78)
-    );
+    background-color: rgba($accent, 0.82);
     border-color: rgba(255, 255, 255, 0.24);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -244,6 +230,7 @@
 
     &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
     &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      background-color: rgba(color.adjust($accent, $lightness: 8%), 0.94);
       transform: translateY(-2px) translateZ(0);
     }
   }
@@ -251,7 +238,7 @@
 
 /* --- 3. Dark Panel -> Solid Accent Invert --- */
 .btn-secondary {
-  background: color.change($accent, $alpha: 0.08);
+  background-color: color.change($accent, $alpha: 0.08);
   border: 1px solid color.adjust($line, $lightness: -12%);
   color: $text-primary;
 
@@ -261,7 +248,7 @@
 
   &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
   &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
-    background: $accent;
+    background-color: $accent;
     border-color: $accent;
     color: $main;
     transform: translateY(-2px);
@@ -273,7 +260,7 @@
   }
 
   &.btn-blur {
-    background: color.change(color.adjust($main, $lightness: 4%), $alpha: 0.45);
+    background-color: color.change(color.adjust($main, $lightness: 4%), $alpha: 0.45);
     border-color: rgba($accent, 0.25);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -281,6 +268,7 @@
 
     &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
     &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      background-color: $accent;
       transform: translateY(-2px) translateZ(0);
     }
   }
@@ -288,7 +276,7 @@
 
 /* --- 4. Elevated Cyber-Tint Surface --- */
 .btn-surface {
-  background: rgba($accent, 0.05);
+  background-color: rgba($accent, 0.05);
   border: 1px solid rgba($accent, 0.3);
   color: $text-primary;
   letter-spacing: 0.9px;
@@ -300,7 +288,7 @@
 
   &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
   &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
-    background: rgba($accent, 0.16);
+    background-color: rgba($accent, 0.16);
     border-color: $accent;
     color: $text-primary;
     transform: translateY(-2px);
@@ -314,13 +302,14 @@
   }
 
   &.btn-blur {
-    background: rgba($accent, 0.07);
+    background-color: rgba($accent, 0.07);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transform: translateZ(0);
 
     &:hover:not(.wip-link):not(:disabled):not(.is-disabled),
     &:active:not(.wip-link):not(:disabled):not(.is-disabled) {
+      background-color: rgba($accent, 0.16);
       transform: translateY(-2px) translateZ(0);
     }
   }
@@ -328,7 +317,7 @@
 
 /* --- 5. Tactile Utility & Toggle Control --- */
 .btn-control {
-  background: color.change($accent, $alpha: 0.07);
+  background-color: color.change($accent, $alpha: 0.07);
   border: 1px solid color.adjust($line, $lightness: -15%);
   border-radius: 6px;
   color: $text-secondary;
@@ -353,7 +342,7 @@
   }
 
   &:hover:not(.wip-link):not(:disabled):not(.is-disabled) {
-    background: color.change($accent, $alpha: 0.16);
+    background-color: color.change($accent, $alpha: 0.16);
     border-color: color.change($accent, $alpha: 0.45);
     color: $text-primary;
     transform: translateY(-1px);
@@ -361,7 +350,7 @@
 
   &.active,
   &.is-active {
-    background: color.change($accent, $alpha: 0.3);
+    background-color: color.change($accent, $alpha: 0.3);
     border-color: $accent;
     color: color.adjust($text-primary, $lightness: 10%);
 
@@ -373,7 +362,7 @@
 
   &.copied,
   &.is-success {
-    background: rgba(46, 204, 113, 0.18);
+    background-color: rgba(46, 204, 113, 0.18);
     border-color: rgba(46, 204, 113, 0.55);
     color: #2ecc71;
 
@@ -383,12 +372,13 @@
   }
 
   &.btn-blur {
-    background: color.change(color.adjust($main, $lightness: 4%), $alpha: 0.45);
+    background-color: color.change(color.adjust($main, $lightness: 4%), $alpha: 0.45);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     transform: translateZ(0);
 
     &:hover:not(.wip-link):not(:disabled):not(.is-disabled) {
+      background-color: color.change($accent, $alpha: 0.16);
       transform: translateY(-1px) translateZ(0);
     }
   }
