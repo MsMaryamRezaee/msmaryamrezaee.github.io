@@ -230,8 +230,13 @@
       hTrack.appendChild(hThumb);
       hWrapper.appendChild(hTrack);
 
-      // Insert directly after container
-      container.parentNode.insertBefore(hWrapper, container.nextSibling);
+      // Insert into explicit scrollbar slot when provided, otherwise directly after container
+      const slot = container.parentNode && container.parentNode.querySelector('.shelf-scrollbar-slot');
+      if (slot) {
+        slot.appendChild(hWrapper);
+      } else {
+        container.parentNode.insertBefore(hWrapper, container.nextSibling);
+      }
 
       let isDraggingH = false;
       let trackPress = null;
@@ -239,9 +244,12 @@
       let dragStartScrollLeft = 0;
       let hMaxScroll = 0;
       let hMaxThumbLeft = 0;
-      let hThumbWidth = 36;
+      let hThumbWidth = 0;
       let hTrackWidth = 0;
       let hIdleTimer = null;
+      let hScrollRafId = null;
+      let hDragRafId = null;
+      let hPendingScrollLeft = 0;
 
       function setThumbByScrollLeft(scrollLeft) {
         if (hMaxScroll <= 0 || hMaxThumbLeft <= 0) return;
@@ -272,24 +280,32 @@
         hTrackWidth = hTrack.clientWidth;
         if (hTrackWidth <= 0) return;
 
-        const maxThumbRatio = isCompact ? 0.45 : 0.75;
         const minThumbWidth = 36;
+        const maxThumbWidth = Math.max(minThumbWidth, hTrackWidth - 16);
         const rawThumbWidth = (clientWidth / scrollWidth) * hTrackWidth;
-        hThumbWidth = Math.max(minThumbWidth, Math.min(rawThumbWidth, hTrackWidth * maxThumbRatio));
-        hMaxThumbLeft = Math.max(1, hTrackWidth - hThumbWidth);
+        const nextThumbWidth = Math.max(minThumbWidth, Math.min(rawThumbWidth, maxThumbWidth));
+        hMaxThumbLeft = Math.max(1, hTrackWidth - nextThumbWidth);
 
-        hThumb.style.width = `${hThumbWidth}px`;
+        if (nextThumbWidth !== hThumbWidth) {
+          hThumbWidth = nextThumbWidth;
+          hThumb.style.width = `${hThumbWidth}px`;
+        }
         setThumbByScrollLeft(container.scrollLeft);
       }
 
       container.addEventListener('scroll', () => {
         if (isDraggingH) return;
-        setThumbByScrollLeft(container.scrollLeft);
-        hWrapper.classList.add('is-scrolling');
-        if (hIdleTimer) clearTimeout(hIdleTimer);
-        hIdleTimer = setTimeout(() => {
-          if (!isDraggingH) hWrapper.classList.remove('is-scrolling');
-        }, 1200);
+        if (!hScrollRafId) {
+          hScrollRafId = requestAnimationFrame(() => {
+            setThumbByScrollLeft(container.scrollLeft);
+            hWrapper.classList.add('is-scrolling');
+            if (hIdleTimer) clearTimeout(hIdleTimer);
+            hIdleTimer = setTimeout(() => {
+              if (!isDraggingH) hWrapper.classList.remove('is-scrolling');
+            }, 1200);
+            hScrollRafId = null;
+          });
+        }
       }, { passive: true });
 
       hTrack.addEventListener('pointerdown', (e) => {
@@ -327,6 +343,7 @@
           trackPress = null;
           hWrapper.classList.add('is-dragging');
           const clamped = getScrollLeftForClientX(e.clientX);
+          hPendingScrollLeft = clamped;
           container.scrollLeft = clamped;
           setThumbByScrollLeft(clamped);
           dragStartX = e.clientX;
@@ -339,14 +356,25 @@
 
         const deltaX = e.clientX - dragStartX;
         const scrollRatio = deltaX / hMaxThumbLeft;
-        const nextScrollLeft = Math.max(0, Math.min(hMaxScroll, dragStartScrollLeft + scrollRatio * hMaxScroll));
+        hPendingScrollLeft = Math.max(0, Math.min(hMaxScroll, dragStartScrollLeft + scrollRatio * hMaxScroll));
 
-        container.scrollLeft = nextScrollLeft;
-        setThumbByScrollLeft(nextScrollLeft);
+        if (!hDragRafId) {
+          hDragRafId = requestAnimationFrame(() => {
+            container.scrollLeft = hPendingScrollLeft;
+            setThumbByScrollLeft(hPendingScrollLeft);
+            hDragRafId = null;
+          });
+        }
       });
 
       function endHDrag(e) {
         if (!isDraggingH && !trackPress) return;
+        if (hDragRafId) {
+          cancelAnimationFrame(hDragRafId);
+          hDragRafId = null;
+          container.scrollLeft = hPendingScrollLeft;
+          setThumbByScrollLeft(hPendingScrollLeft);
+        }
         isDraggingH = false;
         trackPress = null;
         try {

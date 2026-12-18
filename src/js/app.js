@@ -719,17 +719,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   })();
 
-  /* 14. Highlights Horizontal Shelf Edge Fades */
+  /* 14. Highlights Horizontal Shelf Edge Fades & Navigation */
   const shelfFrames = document.querySelectorAll('.shelf-track-frame');
   if (shelfFrames.length > 0) {
     shelfFrames.forEach(frame => {
       const track = frame.querySelector('.shelf-track');
       if (!track) return;
 
+      const prevBtn = frame.querySelector('.shelf-nav-btn--prev');
+      const nextBtn = frame.querySelector('.shelf-nav-btn--next');
+
       let fadeRaf = null;
       let cachedMaxScroll = 0;
       let lastCanLeft = null;
       let lastCanRight = null;
+
+      const syncNavButton = (btn, canScroll) => {
+        if (!btn) return;
+        btn.disabled = !canScroll;
+        btn.setAttribute('aria-disabled', String(!canScroll));
+      };
 
       const updateEdgeFades = () => {
         const scrollLeft = track.scrollLeft;
@@ -737,13 +746,26 @@ document.addEventListener("DOMContentLoaded", function () {
         const canRight = cachedMaxScroll > 4 && scrollLeft < cachedMaxScroll - 4;
         if (canLeft !== lastCanLeft) {
           frame.classList.toggle('can-scroll-left', canLeft);
+          syncNavButton(prevBtn, canLeft);
           lastCanLeft = canLeft;
         }
         if (canRight !== lastCanRight) {
           frame.classList.toggle('can-scroll-right', canRight);
+          syncNavButton(nextBtn, canRight);
           lastCanRight = canRight;
         }
       };
+
+      const scrollByCard = (direction) => {
+        const firstCard = track.querySelector('.hl-card');
+        const styles = getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 16;
+        const step = firstCard ? firstCard.offsetWidth + gap : Math.round(track.clientWidth * 0.8);
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+      };
+
+      if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
 
       const measureBounds = () => {
         cachedMaxScroll = Math.max(0, track.scrollWidth - track.clientWidth);

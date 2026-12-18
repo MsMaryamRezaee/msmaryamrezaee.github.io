@@ -99,26 +99,36 @@
       content: '';
       position: absolute;
       top: 0;
-      bottom: 34px; // Keep custom horizontal scrollbar completely unobstructed
-      width: 32px;
+      bottom: 32px; // Keep compact horizontal scrollbar unobstructed
+      width: 18px;
       pointer-events: none;
       z-index: 3;
       opacity: 0;
       transition: opacity 0.2s ease;
 
       @media only screen and (min-width: 768px) {
-        width: 44px;
+        width: 26px;
       }
     }
 
     &::before {
       left: 0;
-      background: linear-gradient(to right, $main 0%, transparent 100%);
+      background: linear-gradient(
+        to right,
+        rgba($main, 0.85) 0%,
+        rgba($main, 0.36) 52%,
+        transparent 100%
+      );
     }
 
     &::after {
       right: 0;
-      background: linear-gradient(to left, $main 0%, transparent 100%);
+      background: linear-gradient(
+        to left,
+        rgba($main, 0.85) 0%,
+        rgba($main, 0.36) 52%,
+        transparent 100%
+      );
     }
 
     &.can-scroll-left::before {
@@ -127,6 +137,101 @@
 
     &.can-scroll-right::after {
       opacity: 1;
+    }
+
+    .shelf-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(296px, 76%);
+      height: 22px;
+      margin: 10px auto 0 auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    &.can-scroll-left .shelf-controls,
+    &.can-scroll-right .shelf-controls {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .shelf-scrollbar-slot {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+
+      .cosmic-h-scrollbar--compact {
+        width: 100%;
+        margin: 0;
+      }
+    }
+
+    .shelf-nav-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      color: rgba($text-secondary, 0.78);
+      transition: color 0.18s ease, opacity 0.18s ease;
+
+      .shelf-nav-chevron {
+        display: block;
+        width: 8px;
+        height: 13px;
+        pointer-events: none;
+        transition: transform 0.18s ease;
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          color: $accent;
+
+          &.shelf-nav-btn--prev .shelf-nav-chevron {
+            transform: translateX(-1.5px);
+          }
+
+          &.shelf-nav-btn--next .shelf-nav-chevron {
+            transform: translateX(1.5px);
+          }
+        }
+      }
+
+      &:focus-visible {
+        color: $accent;
+        outline: 1.5px solid rgba($accent, 0.7);
+        outline-offset: 1px;
+      }
+
+      &:active:not(:disabled) {
+        color: $accent-light;
+      }
+
+      &:disabled {
+        opacity: 0.24;
+        cursor: default;
+        pointer-events: none;
+      }
     }
   }
 
@@ -176,8 +281,7 @@
     contain: layout style;
     transition:
       border-color 0.25s ease,
-      transform 0.25s cubic-bezier(0.2, 1, 0.3, 1),
-      box-shadow 0.25s ease;
+      transform 0.25s cubic-bezier(0.2, 1, 0.3, 1);
 
     @media only screen and (min-width: 550px) {
       flex: 0 0 300px;
@@ -198,6 +302,7 @@
     padding: 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 
@@ -226,6 +331,7 @@
     text-align: left;
     display: -webkit-box;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 
@@ -268,7 +374,6 @@
         transform: translateY(-3px);
         border-color: color.adjust($line, $lightness: -4%);
         border-left-color: $accent;
-        box-shadow: 0 10px 26px rgba($black, 0.36);
       }
     }
 
@@ -378,7 +483,6 @@
       &:hover {
         transform: translateY(-3px);
         border-color: rgba($accent, 0.5);
-        box-shadow: 0 10px 26px rgba($black, 0.36);
       }
     }
 
@@ -442,6 +546,7 @@
 
     .hl-project-title {
       -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     .hl-project-stack {
