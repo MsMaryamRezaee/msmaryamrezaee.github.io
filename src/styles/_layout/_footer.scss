@@ -142,11 +142,6 @@
   // Forces exactly 2 columns, perfectly wrapping the icons
   grid-template-columns: repeat(2, max-content); 
   gap: 15px;
-
-  .btn-icon .icon {
-    position: relative;
-    top: 0.6px;
-  }
 }
 
 /* --- Bottom Bar (Copyright & Credits) --- */

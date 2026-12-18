@@ -379,7 +379,7 @@
     color: $main;
     background-color: $accent;
     border-color: $accent;
-    transform: translateY(-3px);
+    transform: translateY(-3px) translateZ(0);
   }
 }
 
@@ -609,18 +609,38 @@
   height: 40px;
   padding: 0;
   gap: 0;
+  line-height: 1;
+  letter-spacing: 0;
   border-radius: 50%;
   flex-shrink: 0;
+  transform: translateZ(0);
+
+  &:hover,
+  &:focus-visible {
+    z-index: 10;
+  }
 
   i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
     margin: 0;
     padding: 0;
     font-size: 18px;
     font-style: normal;
     line-height: 1;
+    letter-spacing: 0;
 
     &[class*="si-"] {
       font-family: "Simple Icons";
+      font-weight: 400;
+
+      &::before {
+        display: block;
+        transform: translateY(1px);
+      }
     }
   }
 
